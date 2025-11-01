@@ -9,17 +9,12 @@ import androidx.fragment.app.Fragment
 import com.google.android.material.snackbar.Snackbar
 import ru.netology.nework.adapter.FeedAdapter
 import ru.netology.nework.databinding.FragmentFeedBinding
-import ru.netology.nework.viewmodel.BaseFeedViewModel
+import ru.netology.nework.viewmodel.BaseViewModel
 import ru.netology.nework.R
-import ru.netology.nework.auth.AppAuth
-import javax.inject.Inject
 
 abstract class FeedFragment : Fragment() {
 
-    @Inject
-    lateinit var appAuth: AppAuth
-
-    protected abstract val viewModel: BaseFeedViewModel
+    protected abstract val viewModel: BaseViewModel
 
 
     protected abstract val adapter: FeedAdapter

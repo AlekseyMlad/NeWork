@@ -1,6 +1,7 @@
 HELP.md
 .gradle
 build/
+.env
 
 ### STS ###
 .apt_generated
@@ -23,8 +24,7 @@ local.properties
 captures/
 .externalNativeBuild
 .cxx
-maps.properties
-.env
+
 
 ### NetBeans ###
 /nbproject/private/

@@ -27,7 +27,6 @@ import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
 import ru.netology.nework.R
 import ru.netology.nework.auth.AppAuth
-import ru.netology.nework.viewmodel.SharedViewModel
 import javax.inject.Inject
 
 @AndroidEntryPoint
@@ -35,8 +34,6 @@ class MainActivity : AppCompatActivity() {
 
     @Inject
     lateinit var appAuth: AppAuth
-
-    private val viewModel: SharedViewModel by viewModels()
 
     private val requestPermissionLauncher = registerForActivityResult(ActivityResultContracts.RequestPermission()) {
         isGranted: Boolean ->
