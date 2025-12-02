@@ -10,8 +10,10 @@ import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.viewModels
+import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import coil.load
+import kotlinx.coroutines.launch
 import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.common.MediaItem
 import com.google.android.material.imageview.ShapeableImageView
@@ -26,6 +28,7 @@ import ru.netology.nework.dto.AttachmentType
 import ru.netology.nework.dto.UserPreview
 import ru.netology.nework.util.PlayerLifecycleObserver
 import ru.netology.nework.util.AvatarGenerator
+import ru.netology.nework.util.VideoUtils
 import ru.netology.nework.viewmodel.EventDetailsViewModel
 import ru.netology.nework.viewmodel.EventViewModel
 import javax.inject.Inject
@@ -200,23 +203,35 @@ class EventDetailsFragment : Fragment() {
                         }
                     }
                     AttachmentType.VIDEO -> {
-                        binding.videoPlayer.player = player
                         binding.imageAttachment.isVisible = false
-                        binding.videoPlayer.isVisible = true
+                        binding.videoPlayer.isVisible = false
                         binding.audioPlayer.isVisible = false
+                        binding.videoThumbnail.isVisible = true
                         binding.videoPlayButton.isVisible = true
+
+                        viewLifecycleOwner.lifecycleScope.launch {
+                            val thumbnail = VideoUtils.extractThumbnail(event.attachment.url)
+                            if (thumbnail != null) {
+                                binding.videoThumbnail.setImageBitmap(thumbnail)
+                            }
+                        }
+
                         player?.setMediaItem(MediaItem.fromUri(event.attachment.url))
                         player?.prepare()
 
                         binding.videoPlayButton.setOnClickListener {
-                            player?.play()
+                            binding.videoThumbnail.isVisible = false
                             binding.videoPlayButton.isVisible = false
+                            binding.videoPlayer.isVisible = true
+                            binding.videoPlayer.player = player
+                            player?.play()
                         }
 
                         binding.videoPlayer.setOnClickListener {
                             if (player?.isPlaying == true) {
                                 player?.pause()
-                                binding.videoPlayButton.isVisible = true
+                            } else {
+                                player?.play()
                             }
                         }
                     }

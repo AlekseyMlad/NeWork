@@ -139,10 +139,6 @@ class NewEventFragment : BaseNewFragment<FragmentNewEventBinding>() {
             sharedViewModel.postActionEvent(ActionEvent.ADD_LOCATION)
         }
 
-        binding.buttonAddOptions.setOnClickListener {
-            binding.motionLayout.transitionToEnd()
-        }
-
         binding.clearButton.setOnClickListener {
             viewModel.clearMedia()
         }

@@ -7,7 +7,7 @@
         app:constraintSetStart="@id/start"
         app:duration="300">
         <OnClick
-            app:targetId="@id/action_add_options"
+            app:targetId="@id/button_add_options"
             app:clickAction="toggle" />
     </Transition>
 
