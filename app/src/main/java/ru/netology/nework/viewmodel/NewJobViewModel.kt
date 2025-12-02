@@ -34,35 +34,57 @@ class NewJobViewModel @Inject constructor(
     private val _jobCreationFailed = MutableLiveData<AppError>()
     val jobCreationFailed: LiveData<AppError> = _jobCreationFailed
 
-    init {
-        savedStateHandle.get<Long>("jobId")?.let { loadJob(it) }
-    }
-
-    fun loadJob(jobId: Long) {
+    // New function to create and save a job
+    fun createAndSaveJob(
+        company: String,
+        position: String,
+        link: String?,
+        startDate: String,
+        endDate: String?
+    ) {
         viewModelScope.launch {
             try {
-                val job = repository.getJobById(jobId)
-                _job.value = job
+                // Construct the Job object with all provided details
+                val jobToSave = Job(
+                    id = edited.value?.id ?: 0, // Use existing ID if editing, otherwise 0
+                    name = company,
+                    position = position,
+                    start = startDate,
+                    finish = endDate,
+                    link = link
+                )
+                repository.saveJob(jobToSave)
+                _jobCreated.value = Unit
             } catch (e: Exception) {
                 _jobCreationFailed.value = AppError.from(e)
             }
         }
     }
 
-    fun save() {
-        edited.value?.let { job ->
-            viewModelScope.launch {
-                try {
-                    repository.saveJob(job)
-                    _jobCreated.value = Unit
-                } catch (e: Exception) {
-                    _jobCreationFailed.value = AppError.from(e)
-                }
-            }
-        }
+
+
+
+    fun changeJob(name: String, position: String, link: String?) {
+        _job.value = edited.value?.copy(name = name, position = position, link = link)
     }
 
-    fun changeJob(name: String, position: String, start: String, finish: String?) {
-        _job.value = edited.value?.copy(name = name, position = position, start = start, finish = finish)
+    fun setStartDate(year: Int, month: Int, dayOfMonth: Int) {
+        val calendar = java.util.Calendar.getInstance().apply {
+            set(year, month, dayOfMonth)
+        }
+        val formatted = java.text.SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'", java.util.Locale.getDefault()).apply {
+            timeZone = java.util.TimeZone.getTimeZone("UTC")
+        }.format(calendar.time)
+        _job.value = edited.value?.copy(start = formatted)
+    }
+
+    fun setEndDate(year: Int, month: Int, dayOfMonth: Int) {
+        val calendar = java.util.Calendar.getInstance().apply {
+            set(year, month, dayOfMonth)
+        }
+        val formatted = java.text.SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'", java.util.Locale.getDefault()).apply {
+            timeZone = java.util.TimeZone.getTimeZone("UTC")
+        }.format(calendar.time)
+        _job.value = edited.value?.copy(finish = formatted)
     }
 }

@@ -1,9 +1,7 @@
 package ru.netology.nework.viewmodel
 
-import android.net.Uri
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
-import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.launch
@@ -14,7 +12,6 @@ import ru.netology.nework.dto.AttachmentType
 import ru.netology.nework.dto.Post
 import ru.netology.nework.model.MediaModel
 import ru.netology.nework.repository.PostRepository
-import java.io.File
 import javax.inject.Inject
 import ru.netology.nework.error.AppError
 
@@ -31,7 +28,7 @@ private val noMedia = MediaModel()
 @HiltViewModel
 class NewPostViewModel @Inject constructor(
     private val repository: PostRepository,
-) : ViewModel() {
+) : BaseNewViewModel() {
 
     private val _post = MutableLiveData(empty)
     val edited: LiveData<Post> = _post
@@ -41,12 +38,6 @@ class NewPostViewModel @Inject constructor(
 
     private val _postCreationFailed = MutableLiveData<AppError>()
     val postCreationFailed: LiveData<AppError> = _postCreationFailed
-
-    private val _media = MutableLiveData(noMedia)
-    val media: LiveData<MediaModel> = _media
-
-    private val _mediaError = MutableLiveData<String?>()
-    val mediaError: LiveData<String?> = _mediaError
 
     fun loadPost(postId: Long) {
         viewModelScope.launch {
@@ -59,7 +50,7 @@ class NewPostViewModel @Inject constructor(
         }
     }
 
-    fun save() {
+    override fun save() {
         edited.value?.let { post ->
             viewModelScope.launch {
                 try {
@@ -67,7 +58,7 @@ class NewPostViewModel @Inject constructor(
                         val mediaBody = repository.saveMedia(
                             MultipartBody.Part.createFormData("file", it.name, it.asRequestBody())
                         )
-                        repository.save(post.copy(attachment = Attachment(mediaBody.url, media.value?.type ?: AttachmentType.IMAGE)))
+                        repository.save(post.copy( attachment = Attachment(mediaBody.url, media.value?.type ?: AttachmentType.IMAGE)))
                     } ?: repository.save(post)
 
                     _postCreated.value = Unit
@@ -79,7 +70,7 @@ class NewPostViewModel @Inject constructor(
     }
 
     fun clearCoordinates() {
-        _post.value = edited.value?.copy(coords = null)
+        _post.value = edited.value?.copy()
     }
 
     fun changeContent(content: String) {
@@ -87,35 +78,11 @@ class NewPostViewModel @Inject constructor(
         if (edited.value?.content == text) {
             return
         }
-        _post.value = edited.value?.copy(content = text)
-    }
-
-    fun changeAuthorJob(authorJob: String) {
-        val text = authorJob.trim()
-        if (edited.value?.authorJob == text) {
-            return
-        }
-        _post.value = edited.value?.copy(authorJob = text)
-    }
-
-    fun changeMedia(uri: Uri?, file: File?, type: AttachmentType?) {
-        if (file != null && file.length() > 15 * 1024 * 1024) {
-            _mediaError.value = "File size exceeds 15MB"
-            return
-        }
-        _media.value = MediaModel(uri, file, type)
-    }
-
-    fun clearMedia() {
-        _media.value = noMedia
+        _post.value = (edited.value ?: empty).copy(content = text)
     }
 
     fun setCoordinates(lat: Double, long: Double) {
-        _post.value = edited.value?.copy(coords = ru.netology.nework.dto.Coordinates(lat, long))
-    }
-
-    fun clearMediaError() {
-        _mediaError.value = null
+        _post.value = edited.value?.copy( coords = ru.netology.nework.dto.Coordinates(lat, long),)
     }
 
     fun setMentioned(userIds: List<Long>?) {

@@ -1,15 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
-<menu xmlns:android="http://schemas.android.com/apk/res/android">
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
     <item
-        android:id="@+id/sign_In"
-        android:title="@string/sign_in" />
-    <item
-        android:id="@+id/sign_Up"
-        android:title="@string/sign_up" />
-    <item
-        android:id="@+id/logout"
-        android:title="@string/logout" />
-    <item
-        android:id="@+id/profile"
-        android:title="@string/profile" />
+        android:id="@+id/action_account"
+        android:icon="@drawable/ic_account"
+        android:title="@string/account"
+        app:showAsAction="ifRoom">
+        <menu>
+            <item
+                android:id="@+id/sign_In"
+                android:title="@string/sign_in" />
+            <item
+                android:id="@+id/sign_Up"
+                android:title="@string/sign_up" />
+            <item
+                android:id="@+id/profile"
+                android:title="@string/profile" />
+            <item
+                android:id="@+id/action_logout"
+                android:title="@string/logout" />
+        </menu>
+    </item>
 </menu>

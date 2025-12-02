@@ -2,20 +2,23 @@
 <androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
-    android:fitsSystemWindows="true"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    >
 
     <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
         android:id="@+id/swiperefresh"
         android:layout_width="match_parent"
-        android:layout_height="match_parent">
+        android:layout_height="match_parent"
+        android:background="@color/de_york">
 
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/list"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             
+            android:clipToPadding="false"
+            android:background="@color/tea_green"
             app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
             tools:listitem="@layout/item_post" />
 
@@ -49,14 +52,22 @@
 
     </LinearLayout>
 
-    <TextView
-        android:id="@+id/empty_text"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="@string/no_data_yet"
-        android:layout_gravity="center"
-        android:visibility="gone" />
+        <TextView
 
+            android:id="@+id/empty_text"
 
+            android:layout_width="wrap_content"
 
-</androidx.coordinatorlayout.widget.CoordinatorLayout>
+            android:layout_height="wrap_content"
+
+            android:text="@string/no_data_yet"
+
+            android:layout_gravity="center"
+
+            android:visibility="gone" />
+
+    
+
+            
+        
+            </androidx.coordinatorlayout.widget.CoordinatorLayout>

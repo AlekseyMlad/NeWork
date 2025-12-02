@@ -25,4 +25,5 @@ class UserRepositoryImpl @Inject constructor(
 
     override suspend fun getUserById(id: Long): UserResponse =
         processResponse { apiService.getUserById(id) }
+
 }

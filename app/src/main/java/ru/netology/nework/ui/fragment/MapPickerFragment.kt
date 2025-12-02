@@ -1,15 +1,15 @@
 package ru.netology.nework.ui.fragment
 
+import ru.netology.nework.viewmodel.SharedViewModel
 import android.graphics.PointF
 import android.os.Bundle
 import android.view.LayoutInflater
+import android.view.MenuItem
 import android.view.View
 import android.view.ViewGroup
-import androidx.core.os.bundleOf
 import androidx.core.view.MenuProvider
 import androidx.fragment.app.Fragment
-import androidx.fragment.app.setFragmentResult
-import androidx.fragment.app.viewModels
+import androidx.fragment.app.activityViewModels
 import androidx.navigation.fragment.findNavController
 import com.yandex.mapkit.MapKitFactory
 import com.yandex.mapkit.geometry.Point
@@ -21,20 +21,17 @@ import com.yandex.mapkit.user_location.UserLocationLayer
 import com.yandex.mapkit.user_location.UserLocationObjectListener
 import com.yandex.mapkit.user_location.UserLocationView
 import com.yandex.runtime.image.ImageProvider
+import dagger.hilt.android.AndroidEntryPoint
 import ru.netology.nework.R
 import ru.netology.nework.databinding.FragmentMapPickerBinding
-import ru.netology.nework.dto.FabAction
-import ru.netology.nework.viewmodel.SharedViewModel
 
-
+@AndroidEntryPoint
 class MapPickerFragment : Fragment(), UserLocationObjectListener, InputListener {
-
-    private val sharedViewModel: SharedViewModel by viewModels(
-        ownerProducer = { requireActivity() }
-    )
 
     private var _binding: FragmentMapPickerBinding? = null
     private val binding get() = _binding!!
+
+    private val sharedViewModel: SharedViewModel by activityViewModels()
 
     private lateinit var userLocationLayer: UserLocationLayer
     private var selectedPoint: Point? = null
@@ -45,25 +42,22 @@ class MapPickerFragment : Fragment(), UserLocationObjectListener, InputListener 
         savedInstanceState: Bundle?
     ): View {
         _binding = FragmentMapPickerBinding.inflate(inflater, container, false)
-        
+
         requireActivity().addMenuProvider(object : MenuProvider {
             override fun onCreateMenu(menu: android.view.Menu, menuInflater: android.view.MenuInflater) {
-                menuInflater.inflate(R.menu.menu_map_picker, menu)
+                menu.clear()
+                menuInflater.inflate(R.menu.save_menu, menu)
             }
 
-            override fun onMenuItemSelected(menuItem: android.view.MenuItem): Boolean {
+            override fun onMenuItemSelected(menuItem: MenuItem): Boolean {
                 return when (menuItem.itemId) {
                     R.id.save -> {
                         selectedPoint?.let {
-                            setFragmentResult(
-                                "map_picker_result",
-                                bundleOf("lat" to it.latitude, "long" to it.longitude)
-                            )
+                            sharedViewModel.setCoordinates(it.latitude, it.longitude)
                         }
                         findNavController().navigateUp()
                         true
                     }
-
                     else -> false
                 }
             }
@@ -94,16 +88,6 @@ class MapPickerFragment : Fragment(), UserLocationObjectListener, InputListener 
         binding.map.onStop()
         MapKitFactory.getInstance().onStop()
         super.onStop()
-    }
-
-    override fun onResume() {
-        super.onResume()
-        sharedViewModel.setFabAction(FabAction.NONE)
-    }
-
-    override fun onPause() {
-        super.onPause()
-        sharedViewModel.setFabAction(FabAction.NONE)
     }
 
     override fun onDestroyView() {

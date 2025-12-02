@@ -11,7 +11,7 @@ import androidx.navigation.fragment.findNavController
 import dagger.hilt.android.AndroidEntryPoint
 import ru.netology.nework.R
 import ru.netology.nework.adapter.MentionedUsersAdapter
-import ru.netology.nework.databinding.FragmentUsersBinding
+import ru.netology.nework.databinding.FragmentSpeakersListBinding
 import ru.netology.nework.viewmodel.EventDetailsViewModel
 
 @AndroidEntryPoint
@@ -19,7 +19,7 @@ class SpeakersListFragment : Fragment() {
 
     private val viewModel: EventDetailsViewModel by activityViewModels()
 
-    private var _binding: FragmentUsersBinding? = null
+    private var _binding: FragmentSpeakersListBinding? = null
     private val binding get() = _binding!!
 
     override fun onCreateView(
@@ -27,7 +27,7 @@ class SpeakersListFragment : Fragment() {
         container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View {
-        _binding = FragmentUsersBinding.inflate(inflater, container, false)
+        _binding = FragmentSpeakersListBinding.inflate(inflater, container, false)
 
         val speakerIds = arguments?.getLongArray("speakerIds")?.toList() ?: emptyList()
 
@@ -39,8 +39,8 @@ class SpeakersListFragment : Fragment() {
         }
         binding.list.adapter = adapter
 
-        viewModel.event.observe(viewLifecycleOwner) {
-            it?.let {
+        viewModel.data.observe(viewLifecycleOwner) { event ->
+            event?.let {
                 val speakers = it.users.filter { userEntry -> speakerIds.contains(userEntry.key) }.values.toList()
                 adapter.submitList(speakers)
             }

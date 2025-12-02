@@ -9,6 +9,7 @@ import androidx.recyclerview.widget.RecyclerView
 import coil.load
 import ru.netology.nework.databinding.ItemUserBinding
 import ru.netology.nework.dto.UserPreview
+import ru.netology.nework.util.AvatarGenerator
 
 class MentionedUsersAdapter(private val onUserClick: (UserPreview) -> Unit) :
     ListAdapter<UserPreview, MentionedUserViewHolder>(MentionedUserDiffCallback()) {
@@ -28,7 +29,11 @@ class MentionedUserViewHolder(private val binding: ItemUserBinding, private val 
     RecyclerView.ViewHolder(binding.root) {
     fun bind(user: UserPreview) {
         binding.root.setOnClickListener { onUserClick(user) }
-        binding.avatar.load(user.avatar)
+        val placeholder = AvatarGenerator.createAvatar(user.id, user.name)
+        binding.avatar.load(user.avatar) {
+            placeholder(placeholder)
+            error(placeholder)
+        }
         binding.name.text = user.name
         binding.login.isVisible = false
     }

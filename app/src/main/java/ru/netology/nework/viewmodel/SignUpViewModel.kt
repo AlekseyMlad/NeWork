@@ -45,7 +45,7 @@ class SignUpViewModel @Inject constructor(
                     MultipartBody.Part.createFormData("file", it.name, requestBody)
                 }
                 val token = userRepository.register(login, pass, name, avatarPart)
-                appAuth.setAuth(token.id, token.token, token.avatar)
+                appAuth.setAuth(token.id, token.token, token.avatar, token.name)
                 _data.value = SignUpState(success = true)
             } catch (e: AppError) {
                 if (e is AppError.ApiError && e.status == 400) {

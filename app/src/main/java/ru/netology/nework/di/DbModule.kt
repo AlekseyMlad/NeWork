@@ -7,6 +7,8 @@ import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
+import ru.netology.nework.dao.EventDao
+import ru.netology.nework.dao.JobDao
 import ru.netology.nework.dao.PostDao
 import ru.netology.nework.db.AppDb
 import javax.inject.Singleton
@@ -25,4 +27,10 @@ object DbModule {
 
     @Provides
     fun providePostDao(db: AppDb): PostDao = db.postDao()
+
+    @Provides
+    fun provideEventDao(db: AppDb): EventDao = db.eventDao()
+
+    @Provides
+    fun provideJobDao(db: AppDb): JobDao = db.jobDao()
 }

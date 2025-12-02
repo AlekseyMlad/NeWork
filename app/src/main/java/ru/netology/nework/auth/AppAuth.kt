@@ -17,27 +17,29 @@ class AppAuth @Inject constructor(
         val token = prefs.getString(TOKEN_KEY, null)
         val id = prefs.getLong(ID_KEY, 0)
         val avatar = prefs.getString(AVATAR_KEY, null)
+        val name = prefs.getString(NAME_KEY, null)
 
         if (token == null || id == 0L) {
             _authState.value = AuthState()
             prefs.edit().clear().apply()
         } else {
-            _authState.value = AuthState(id, token, avatar)
+            _authState.value = AuthState(id, token, avatar, name)
         }
     }
 
     @Synchronized
-    fun setAuth(id: Long, token: String, avatar: String?) {
-        _authState.value = AuthState(id, token, avatar)
+    fun setAuth(id: Long, token: String, avatar: String?, name: String?) {
+        _authState.value = AuthState(id, token, avatar, name)
         prefs.edit()
             .putLong(ID_KEY, id)
             .putString(TOKEN_KEY, token)
             .putString(AVATAR_KEY, avatar)
+            .putString(NAME_KEY, name)
             .apply()
     }
 
     @Synchronized
-    fun setAvatar(avatar: String) {
+    fun setAvatar(avatar: String?) {
         val currentState = _authState.value
         _authState.value = currentState.copy(avatar = avatar)
         prefs.edit()
@@ -55,7 +57,13 @@ class AppAuth @Inject constructor(
         private const val ID_KEY = "ID_KEY"
         private const val TOKEN_KEY = "TOKEN_KEY"
         private const val AVATAR_KEY = "AVATAR_KEY"
+        private const val NAME_KEY = "NAME_KEY"
     }
 
-    data class AuthState(val id: Long = 0, val token: String? = null, val avatar: String? = null)
+    data class AuthState(
+        val id: Long = 0,
+        val token: String? = null,
+        val avatar: String? = null,
+        val name: String? = null,
+    )
 }

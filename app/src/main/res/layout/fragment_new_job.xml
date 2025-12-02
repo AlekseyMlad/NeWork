@@ -45,7 +45,11 @@
         <com.google.android.material.textfield.TextInputEditText
             android:id="@+id/start"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content" />
+            android:layout_height="wrap_content"
+            android:focusableInTouchMode="false"
+            android:cursorVisible="false"
+            android:drawableEnd="@drawable/ic_calendar"
+            android:inputType="none" />
 
     </com.google.android.material.textfield.TextInputLayout>
 
@@ -59,15 +63,39 @@
         <com.google.android.material.textfield.TextInputEditText
             android:id="@+id/end"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content" />
+            android:layout_height="wrap_content"
+            android:focusableInTouchMode="false"
+            android:cursorVisible="false"
+            android:drawableEnd="@drawable/ic_calendar"
+            android:inputType="none" />
 
     </com.google.android.material.textfield.TextInputLayout>
 
-    <Button
-        android:id="@+id/save_button"
+    <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/linkLayout"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/common_padding"
-        android:text="@string/save" />
+        android:layout_marginTop="@dimen/common_margin_small"
+        android:hint="@string/link_optional_hint">
+
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/link"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:inputType="textUri"/>
+
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <Space
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/save"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:text="@string/create" />
 
 </LinearLayout>

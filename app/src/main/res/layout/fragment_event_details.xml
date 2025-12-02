@@ -10,12 +10,12 @@
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:padding="@dimen/common_padding">
+        android:padding="16dp">
 
         <com.google.android.material.imageview.ShapeableImageView
             android:id="@+id/avatar"
-            android:layout_width="@dimen/avatar_size"
-            android:layout_height="@dimen/avatar_size"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
             android:contentDescription="@string/author_avatar"
             app:shapeAppearanceOverlay="@style/ShapeAppearanceOverlay.App.CornerSize50Percent"
             app:layout_constraintStart_toStartOf="parent"
@@ -26,7 +26,8 @@
             android:id="@+id/author"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginStart="@dimen/common_padding"
+            android:layout_marginStart="16dp"
+            android:layout_marginTop="8dp"
             android:ellipsize="end"
             android:singleLine="true"
             android:textAppearance="@style/TextAppearance.AppCompat.Body2"
@@ -41,7 +42,7 @@
             android:id="@+id/published"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginStart="@dimen/common_padding"
+            android:layout_marginStart="16dp"
             android:textAppearance="@style/TextAppearance.AppCompat.Caption"
             app:layout_constraintBottom_toBottomOf="@+id/avatar"
             app:layout_constraintEnd_toStartOf="@+id/menu"
@@ -54,84 +55,128 @@
             style="@style/Widget.App.Button.OutlinedButton.IconOnly"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:contentDescription="@string/more_options"
             app:icon="@drawable/ic_more_vert"
             app:layout_constraintBottom_toBottomOf="@+id/avatar"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
 
         <TextView
-            android:id="@+id/content"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/common_padding"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/author_job"
-            app:layout_constraintBottom_toTopOf="@id/attachment"
-            tools:text="Event content text" />
-
-        <TextView
             android:id="@+id/author_job"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/common_margin_small"
+            android:layout_marginTop="8dp"
             android:textAppearance="@style/TextAppearance.AppCompat.Body1"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/avatar"
-            app:layout_constraintBottom_toTopOf="@+id/content"
-
+            app:layout_constraintBottom_toTopOf="@id/content"
             tools:text="Author's last job" />
 
-        <ImageView
-            android:id="@+id/attachment"
+        <TextView
+            android:id="@+id/content"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:autoLink="web"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/author_job"
+            app:layout_constraintBottom_toTopOf="@id/attachment_container"
+            tools:text="Event content text" />
+
+        <FrameLayout
+            android:id="@+id/attachment_container"
             android:layout_width="match_parent"
             android:layout_height="@dimen/image_attachment_height"
             android:layout_marginTop="@dimen/common_margin_small"
-            android:contentDescription="@string/attachment"
             android:visibility="gone"
+            app:layout_constraintBottom_toTopOf="@id/datetime"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintBottom_toTopOf="@id/datetime"
             app:layout_constraintTop_toBottomOf="@+id/content"
-            tools:srcCompat="@tools:sample/backgrounds/scenic"
-            tools:visibility="visible" />
+            tools:visibility="visible">
+
+            <ImageView
+                android:id="@+id/image_attachment"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:contentDescription="@string/attachment"
+                android:scaleType="centerCrop"
+                android:visibility="gone"
+                tools:srcCompat="@tools:sample/backgrounds/scenic" />
+
+            <androidx.media3.ui.PlayerView
+                android:id="@+id/video_player"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:visibility="gone"
+                app:resize_mode="fit"
+                app:use_controller="true" />
+
+            <ImageView
+                android:id="@+id/video_play_button"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:contentDescription="@string/play_video"
+                android:src="@drawable/ic_play"
+                android:visibility="gone" />
+
+            <androidx.media3.ui.PlayerView
+                android:id="@+id/audio_player"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:visibility="gone"
+                app:resize_mode="fit"
+                app:use_controller="true" />
+
+        </FrameLayout>
 
         <TextView
             android:id="@+id/datetime"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/common_margin_small"
+            android:layout_marginTop="8dp"
             android:textAppearance="@style/TextAppearance.AppCompat.Body1"
+            app:layout_constraintBottom_toTopOf="@id/type"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/attachment"
-            app:layout_constraintBottom_toTopOf="@+id/type"
+            app:layout_constraintTop_toBottomOf="@+id/attachment_container"
             tools:text="Event date: dd.mm.yyyy HH:mm" />
 
         <TextView
             android:id="@+id/type"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/common_margin_small"
+            android:layout_marginTop="8dp"
             android:textAppearance="@style/TextAppearance.AppCompat.Body1"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/datetime"
-            app:layout_constraintBottom_toTopOf="@id/like_container"
+            app:layout_constraintBottom_toTopOf="@id/textLikes"
             tools:text="Event type: Online" />
+
+        <TextView
+            android:id="@+id/textLikes"
+            android:layout_width="match_parent"
+            android:text="Likes"
+            app:layout_constraintTop_toBottomOf="@+id/type"
+            android:layout_marginTop="8dp"
+            android:textAppearance="@style/TextAppearance.AppCompat.Body2"
+            app:layout_constraintBottom_toTopOf="@id/like_container"
+            android:layout_height="wrap_content"/>
 
 
         <LinearLayout
             android:id="@+id/like_container"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/common_padding"
+            android:layout_marginTop="8dp"
             android:orientation="horizontal"
-            app:layout_constraintBottom_toTopOf="@id/participate_container"
+            app:layout_constraintBottom_toTopOf="@id/mentioned_container"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/type">
+            app:layout_constraintTop_toBottomOf="@id/textLikes">
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/like"
@@ -139,75 +184,126 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:checkable="true"
-                android:contentDescription="@string/like_button"
-                app:icon="@drawable/ic_like" />
+                app:icon="@drawable/ic_like"
+                app:iconSize="32dp" />
 
             <TextView
                 android:id="@+id/like_count"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center_vertical"
-                android:layout_marginStart="@dimen/common_margin_small"
+                android:layout_marginStart="8dp"
                 tools:text="6" />
 
-            <androidx.recyclerview.widget.RecyclerView
-                android:id="@+id/likers_avatars"
-                android:layout_width="match_parent"
+            <include
+                android:id="@+id/likers_avatars_chain"
+                layout="@layout/item_avatars_chain"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="@dimen/common_margin_small"
-                android:orientation="horizontal"
-                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
-                tools:listitem="@layout/item_avatar" />
+                android:layout_marginStart="8dp" />
 
         </LinearLayout>
 
+        <TextView
+            android:id="@+id/textMentioned"
+            android:layout_width="match_parent"
+            android:text="@string/mentioned"
+            android:textAppearance="@style/TextAppearance.AppCompat.Body2"
+            app:layout_constraintTop_toBottomOf="@+id/like_container"
+            android:layout_marginTop="8dp"
+            app:layout_constraintBottom_toTopOf="@id/mentioned_container"
+            android:layout_height="wrap_content"/>
+
         <LinearLayout
-            android:id="@+id/participate_container"
+            android:id="@+id/mentioned_container"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="horizontal"
-            app:layout_constraintTop_toBottomOf="@id/like_container"
+            android:layout_marginTop="8dp"
+            app:layout_constraintTop_toBottomOf="@id/textMentioned"
             app:layout_constraintStart_toStartOf="parent">
 
             <com.google.android.material.button.MaterialButton
-                android:id="@+id/participate"
+                android:id="@+id/mentioned"
                 style="@style/Widget.App.Button.OutlinedButton.IconOnly"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:checkable="true"
-                android:contentDescription="@string/participate_button"
-                app:icon="@drawable/ic_people" />
+                app:icon="@drawable/ic_people"
+                app:iconSize="32dp" />
 
             <TextView
-                android:id="@+id/participants_count"
+                android:id="@+id/mentioned_count"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center_vertical"
-                android:layout_marginStart="@dimen/common_margin_small"
+                android:layout_marginStart="8dp"
                 tools:text="6" />
 
-            <androidx.recyclerview.widget.RecyclerView
-                android:id="@+id/speakers_avatars"
-                android:layout_width="match_parent"
+            <include
+                android:id="@+id/mentioned_avatars_chain"
+                layout="@layout/item_avatars_chain"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="@dimen/common_margin_small"
-                android:orientation="horizontal"
-                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
-                tools:listitem="@layout/item_avatar" />
+                android:layout_marginStart="8dp" />
+
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/textSpeakers"
+            android:layout_width="match_parent"
+            android:text="@string/speakers"
+            android:textAppearance="@style/TextAppearance.AppCompat.Body2"
+            app:layout_constraintTop_toBottomOf="@+id/mentioned_container"
+            android:layout_marginTop="8dp"
+            app:layout_constraintBottom_toTopOf="@id/speakers_container"
+            android:layout_height="wrap_content"/>
+
+        <LinearLayout
+            android:id="@+id/speakers_container"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginTop="8dp"
+            app:layout_constraintTop_toBottomOf="@id/textSpeakers"
+            app:layout_constraintStart_toStartOf="parent">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/speakers"
+                style="@style/Widget.App.Button.OutlinedButton.IconOnly"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:checkable="true"
+                app:icon="@drawable/ic_people_outline"
+                app:iconSize="32dp" />
+
+            <TextView
+                android:id="@+id/speakers_count"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_vertical"
+                android:layout_marginStart="8dp"
+                tools:text="6" />
+
+            <include
+                android:id="@+id/speakers_avatars_chain"
+                layout="@layout/item_avatars_chain"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp" />
 
         </LinearLayout>
 
         <com.yandex.mapkit.mapview.MapView
             android:id="@+id/map"
             android:layout_width="0dp"
-            android:layout_height="@dimen/map_view_height"
-            android:layout_marginTop="@dimen/common_padding"
+            android:layout_height="200dp"
+            android:layout_marginTop="16dp"
             android:visibility="gone"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/participate_container"
+            app:layout_constraintTop_toBottomOf="@+id/speakers_container"
             tools:visibility="visible" />
-
     </androidx.constraintlayout.widget.ConstraintLayout>
 
 </ScrollView>

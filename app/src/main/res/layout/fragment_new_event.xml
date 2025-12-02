@@ -1,113 +1,202 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:padding="@dimen/common_padding"
     android:fitsSystemWindows="true"
     tools:context=".ui.fragment.NewEventFragment">
 
-
-    <EditText
-        android:id="@+id/event_text"
+    <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:background="@android:color/transparent"
-        android:gravity="top"
-        android:hint="@string/enter_event_text_hint"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintBottom_toTopOf="@+id/author_job"
-        android:layout_marginBottom="@dimen/common_margin_small"/>
+        android:layout_height="match_parent"
+        android:layout_marginBottom="?attr/actionBarSize">
 
-    <EditText
-        android:id="@+id/author_job"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/common_margin_small"
-        android:hint="@string/author_job_hint"
-        android:background="@android:color/transparent"
-        app:layout_constraintTop_toBottomOf="@id/event_text"/>
-
-    <FrameLayout
-        android:id="@+id/preview_container"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/common_margin_small"
-        android:visibility="gone"
-        app:layout_constraintTop_toBottomOf="@id/author_job"
-        app:layout_constraintBottom_toTopOf="@+id/type_group"
-        android:layout_marginBottom="@dimen/common_margin_small"
-        tools:visibility="visible">
-
-        <ImageView
-            android:id="@+id/preview"
+        <EditText
+            android:id="@+id/event_text"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:adjustViewBounds="true"
-            android:contentDescription="@string/event_image_preview"
-            tools:src="@tools:sample/avatars" />
+            android:background="@android:color/transparent"
+            android:gravity="top"
+            android:hint="@string/enter_event_text_hint"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:layout_marginBottom="@dimen/common_margin_small"
+            android:padding="@dimen/common_padding"/>
 
-        <Button
-            android:id="@+id/clear_button"
-            style="@style/Widget.MaterialComponents.Button.TextButton"
-            android:layout_width="wrap_content"
+        <FrameLayout
+            android:id="@+id/preview_container"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_gravity="bottom|end"
-            android:text="@string/clear" />
+            android:layout_marginTop="@dimen/common_margin_small"
+            android:visibility="gone"
+            app:layout_constraintTop_toBottomOf="@id/event_text"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            tools:visibility="visible">
 
-    </FrameLayout>
+            <ImageView
+                android:id="@+id/preview"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:adjustViewBounds="true"
+                android:contentDescription="@string/event_image_preview"
+                tools:src="@tools:sample/avatars" />
 
-    <RadioGroup
-        android:id="@+id/type_group"
+            <Button
+                android:id="@+id/clear_button"
+                style="@style/Widget.MaterialComponents.Button.TextButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="bottom|end"
+                android:text="@string/clear" />
+
+        </FrameLayout>
+
+        <com.yandex.mapkit.mapview.MapView
+            android:id="@+id/map"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/map_view_height"
+            android:layout_marginTop="@dimen/common_margin_small"
+            android:visibility="gone"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/preview_container"
+            tools:visibility="visible" >
+
+        </com.yandex.mapkit.mapview.MapView>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <androidx.constraintlayout.motion.widget.MotionLayout
+        android:id="@+id/motion_layout"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        app:layout_constraintTop_toBottomOf="@+id/preview_container"
-        app:layout_constraintBottom_toTopOf="@id/map"
-        android:orientation="horizontal">
+        android:layout_gravity="bottom"
+        app:layoutDescription="@xml/new_event_scene">
 
-        <RadioButton
-            android:id="@+id/online_button"
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/datetime_layout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="@string/event_datetime_hint"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/datetime_edit_text"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:focusableInTouchMode="false"
+                android:cursorVisible="false"
+                android:drawableEnd="@drawable/ic_calendar"
+                android:inputType="none" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <TextView
+            android:id="@+id/type_label"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="@string/online" />
+            android:text="@string/type"
+            app:layout_constraintTop_toBottomOf="@id/datetime_layout"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"/>
 
-        <RadioButton
-            android:id="@+id/offline_button"
-            android:layout_width="wrap_content"
+        <RadioGroup
+            android:id="@+id/type_group"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="@string/offline" />
+            app:layout_constraintTop_toBottomOf="@id/type_label"
+            android:orientation="horizontal"
+            android:gravity="center">
 
-    </RadioGroup>
+            <RadioButton
+                android:id="@+id/online_button"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/online" />
 
-    <com.yandex.mapkit.mapview.MapView
-        android:id="@+id/map"
-        android:layout_width="0dp"
-        android:layout_height="@dimen/map_view_height"
-        android:layout_marginTop="@dimen/common_margin_small"
-        android:visibility="gone"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/type_group"
-        tools:visibility="visible" >
+            <RadioButton
+                android:id="@+id/offline_button"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/offline" />
+        </RadioGroup>
 
-    </com.yandex.mapkit.mapview.MapView>
+    </androidx.constraintlayout.motion.widget.MotionLayout>
 
-    <Button
-        android:id="@+id/clear_location_button"
-        style="@style/Widget.MaterialComponents.Button.TextButton"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="@string/clear"
-        app:layout_constraintEnd_toEndOf="@id/map"
-        app:layout_constraintTop_toTopOf="@id/map" />
-
-    <com.google.android.material.bottomnavigation.BottomNavigationView
-        android:id="@+id/new_item_bottom_nav"
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/bottom_action_bar"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
         app:layout_constraintBottom_toBottomOf="parent"
-        app:menu="@menu/new_event_bottom_menu" />
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:paddingVertical="8dp"
+        android:background="?attr/colorPrimary">
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+        <ImageButton
+            android:id="@+id/button_photo"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:src="@drawable/ic_photo"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/photo"
+            app:layout_constraintHorizontal_chainStyle="spread"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toStartOf="@+id/button_attach"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent" />
 
+        <ImageButton
+            android:id="@+id/button_attach"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:src="@drawable/ic_attach"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/attach"
+            app:layout_constraintStart_toEndOf="@+id/button_photo"
+            app:layout_constraintEnd_toStartOf="@+id/button_people"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent" />
+
+        <ImageButton
+            android:id="@+id/button_people"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:src="@drawable/ic_people"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/people"
+            app:layout_constraintStart_toEndOf="@+id/button_attach"
+            app:layout_constraintEnd_toStartOf="@+id/button_location"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent" />
+
+        <ImageButton
+            android:id="@+id/button_location"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:src="@drawable/ic_location"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/location"
+            app:layout_constraintStart_toEndOf="@+id/button_people"
+            app:layout_constraintEnd_toStartOf="@+id/button_add_options"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent" />
+
+        <ImageButton
+            android:id="@+id/button_add_options"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:src="@drawable/ic_add"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/add_button"
+            app:layout_constraintStart_toEndOf="@+id/button_location"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

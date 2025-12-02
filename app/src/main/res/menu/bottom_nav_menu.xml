@@ -10,6 +10,6 @@
         android:title="@string/events" />
     <item
         android:id="@+id/usersFragment"
-        android:icon="@drawable/ic_users"
+        android:icon="@drawable/ic_people_outline"
         android:title="@string/users" />
 </menu>

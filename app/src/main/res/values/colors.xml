@@ -3,4 +3,11 @@
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
     <color name="selected_user_background">#E0E0E0</color>
+
+    <!-- Custom colors from README -->
+    <color name="tea_green">#c5e9b9</color>
+    <color name="moss_green">#bbe2bb</color>
+    <color name="de_york">#77c579</color>
+    <color name="like_color">#FF0000</color> <!-- Красный -->
+    <color name="gray">#CCCCCC</color>
 </resources>

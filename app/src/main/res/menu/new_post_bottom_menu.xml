@@ -21,14 +21,4 @@
         android:icon="@drawable/ic_location"
         android:title="Location"
         app:showAsAction="ifRoom" />
-    <item
-        android:id="@+id/action_datetime"
-        android:icon="@drawable/ic_events"
-        android:title="Date &amp; Time"
-        app:showAsAction="ifRoom" />
-    <item
-        android:id="@+id/action_speakers"
-        android:icon="@drawable/ic_users"
-        android:title="Speakers"
-        app:showAsAction="ifRoom" />
 </menu>

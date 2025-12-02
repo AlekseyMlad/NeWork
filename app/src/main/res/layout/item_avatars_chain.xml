@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <com.google.android.material.imageview.ShapeableImageView
+        android:id="@+id/avatar_1"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:contentDescription="@string/user_avatar"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:shapeAppearanceOverlay="@style/ShapeAppearanceOverlay.App.CornerSize50Percent"
+        tools:srcCompat="@tools:sample/avatars"
+        tools:visibility="visible" />
+
+    <com.google.android.material.imageview.ShapeableImageView
+        android:id="@+id/avatar_2"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:layout_marginStart="-12dp"
+        android:contentDescription="@string/user_avatar"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="@id/avatar_1"
+        app:layout_constraintStart_toEndOf="@id/avatar_1"
+        app:layout_constraintTop_toTopOf="@id/avatar_1"
+        app:shapeAppearanceOverlay="@style/ShapeAppearanceOverlay.App.CornerSize50Percent"
+        tools:srcCompat="@tools:sample/avatars"
+        tools:visibility="visible" />
+
+    <com.google.android.material.imageview.ShapeableImageView
+        android:id="@+id/avatar_3"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:layout_marginStart="-12dp"
+        android:contentDescription="@string/user_avatar"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="@id/avatar_2"
+        app:layout_constraintStart_toEndOf="@id/avatar_2"
+        app:layout_constraintTop_toTopOf="@id/avatar_2"
+        app:shapeAppearanceOverlay="@style/ShapeAppearanceOverlay.App.CornerSize50Percent"
+        tools:srcCompat="@tools:sample/avatars"
+        tools:visibility="visible" />
+
+    <com.google.android.material.imageview.ShapeableImageView
+        android:id="@+id/avatar_4"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:layout_marginStart="-12dp"
+        android:contentDescription="@string/user_avatar"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="@id/avatar_3"
+        app:layout_constraintStart_toEndOf="@id/avatar_3"
+        app:layout_constraintTop_toTopOf="@id/avatar_3"
+        app:shapeAppearanceOverlay="@style/ShapeAppearanceOverlay.App.CornerSize50Percent"
+        tools:srcCompat="@tools:sample/avatars"
+        tools:visibility="visible" />
+
+    <com.google.android.material.imageview.ShapeableImageView
+        android:id="@+id/avatar_5"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:layout_marginStart="-12dp"
+        android:contentDescription="@string/user_avatar"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="@id/avatar_4"
+        app:layout_constraintStart_toEndOf="@id/avatar_4"
+        app:layout_constraintTop_toTopOf="@id/avatar_4"
+        app:shapeAppearanceOverlay="@style/ShapeAppearanceOverlay.App.CornerSize50Percent"
+        tools:srcCompat="@tools:sample/avatars"
+        tools:visibility="visible" />
+
+    <com.google.android.material.imageview.ShapeableImageView
+        android:id="@+id/more_avatars"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:layout_marginStart="-12dp"
+        android:contentDescription="@string/more_users"
+        android:focusable="true"
+        android:clickable="true"
+        android:src="@drawable/ic_add"
+        android:background="@color/gray"
+        android:visibility="gone"
+        app:shapeAppearanceOverlay="@style/ShapeAppearanceOverlay.App.CornerSize50Percent"
+        app:layout_constraintBottom_toBottomOf="@id/avatar_5"
+        app:layout_constraintStart_toEndOf="@id/avatar_5"
+        app:layout_constraintTop_toTopOf="@id/avatar_5"
+        tools:visibility="visible" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

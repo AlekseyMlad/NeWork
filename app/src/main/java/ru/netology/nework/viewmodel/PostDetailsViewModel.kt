@@ -10,17 +10,20 @@ import kotlinx.coroutines.launch
 import ru.netology.nework.dto.Post
 import ru.netology.nework.repository.PostRepository
 import javax.inject.Inject
-
 import ru.netology.nework.error.AppError
+import kotlinx.coroutines.Dispatchers
+import androidx.lifecycle.asLiveData
 
 @HiltViewModel
 class PostDetailsViewModel @Inject constructor(
-    private val repository: PostRepository,
-    private val savedStateHandle: SavedStateHandle
+    private val postRepository: PostRepository,
+    savedStateHandle: SavedStateHandle
 ) : ViewModel() {
 
-    private val _post = MutableLiveData<Post>()
-    val post: LiveData<Post> = _post
+    private val postId = savedStateHandle.get<Long>("postId") ?: 0L
+
+    val data: LiveData<Post> = postRepository.dataById(postId)
+        .asLiveData(Dispatchers.Default)
 
     private val _error = MutableLiveData<AppError>()
     val error: LiveData<AppError> = _error
@@ -29,15 +32,11 @@ class PostDetailsViewModel @Inject constructor(
         loadPost()
     }
 
-    fun loadPost() {
-        viewModelScope.launch {
-            val postId = savedStateHandle.get<Long>("postId") ?: return@launch
-            try {
-                val post = repository.getById(postId)
-                _post.value = post
-            } catch (e: Exception) {
-                _error.value = AppError.from(e)
-            }
+    fun loadPost() = viewModelScope.launch {
+        try {
+            postRepository.getById(postId)
+        } catch (e: Exception) {
+            _error.value = AppError.from(e)
         }
     }
 }

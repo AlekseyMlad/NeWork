@@ -2,32 +2,32 @@ package ru.netology.nework.activity
 
 import android.Manifest
 import android.content.pm.PackageManager
-import androidx.activity.result.contract.ActivityResultContracts
-import androidx.core.content.ContextCompat
-import android.widget.Toast
-import androidx.navigation.findNavController
-import androidx.navigation.NavOptions
 import android.os.Bundle
 import android.view.Menu
 import android.view.MenuItem
-import android.view.View
-import android.widget.FrameLayout
+import android.widget.Toast
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.ContextCompat
 import androidx.core.os.bundleOf
+import androidx.core.view.isVisible
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
+import androidx.navigation.NavOptions
+import androidx.navigation.findNavController
 import androidx.navigation.fragment.NavHostFragment
 import com.google.android.material.appbar.MaterialToolbar
 import com.google.android.material.bottomnavigation.BottomNavigationView
 import com.google.android.material.floatingactionbutton.FloatingActionButton
-import androidx.constraintlayout.motion.widget.MotionLayout
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
 import ru.netology.nework.R
 import ru.netology.nework.auth.AppAuth
+import ru.netology.nework.viewmodel.SharedViewModel
 import javax.inject.Inject
+
 
 @AndroidEntryPoint
 class MainActivity : AppCompatActivity() {
@@ -35,29 +35,44 @@ class MainActivity : AppCompatActivity() {
     @Inject
     lateinit var appAuth: AppAuth
 
-    private val requestPermissionLauncher = registerForActivityResult(ActivityResultContracts.RequestPermission()) {
-        isGranted: Boolean ->
-        if (!isGranted) {
-            Toast.makeText(this, "Location permission is required for map functionality", Toast.LENGTH_LONG).show()
+    val sharedViewModel: SharedViewModel by viewModels()
+
+    private val requestPermissionLauncher =
+        registerForActivityResult(ActivityResultContracts.RequestPermission()) { isGranted: Boolean ->
+            if (!isGranted) {
+                Toast.makeText(
+                    this,
+                    "Location permission is required for map functionality",
+                    Toast.LENGTH_LONG
+                ).show()
+            }
         }
-    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
 
-        val motionLayoutBottomNav: MotionLayout = findViewById(R.id.motion_layout_bottom_nav)
         val navView: BottomNavigationView = findViewById(R.id.bottom_nav)
         val fab: FloatingActionButton = findViewById(R.id.fab)
-        val touchTarget: FrameLayout = findViewById(R.id.touch_target)
+        val profileFab: FloatingActionButton = findViewById(R.id.profile_fab)
+        val motionLayout: androidx.constraintlayout.motion.widget.MotionLayout = findViewById(R.id.bottom_bar_motion_layout)
 
         when {
-            ContextCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED -> {
+            ContextCompat.checkSelfPermission(
+                this,
+                Manifest.permission.ACCESS_FINE_LOCATION
+            ) == PackageManager.PERMISSION_GRANTED -> {
             }
+
             shouldShowRequestPermissionRationale(Manifest.permission.ACCESS_FINE_LOCATION) -> {
-                Toast.makeText(this, "The app needs location access to show maps.", Toast.LENGTH_LONG).show()
+                Toast.makeText(
+                    this,
+                    "The app needs location access to show maps.",
+                    Toast.LENGTH_LONG
+                ).show()
                 requestPermissionLauncher.launch(Manifest.permission.ACCESS_FINE_LOCATION)
             }
+
             else -> {
                 requestPermissionLauncher.launch(Manifest.permission.ACCESS_FINE_LOCATION)
             }
@@ -65,8 +80,6 @@ class MainActivity : AppCompatActivity() {
 
         val toolbar: MaterialToolbar = findViewById(R.id.toolbar)
         setSupportActionBar(toolbar)
-
-        toolbar.overflowIcon = ContextCompat.getDrawable(this, R.drawable.ic_account)
 
         val navHostFragment =
             supportFragmentManager.findFragmentById(R.id.nav_host_fragment) as NavHostFragment
@@ -84,69 +97,81 @@ class MainActivity : AppCompatActivity() {
 
 
             val options = builder.build()
-            when (item.itemId) {
-                R.id.postsFragment -> {
-                    navController.navigate(R.id.postsFragment, null, options)
-                    true
-                }
-                R.id.eventsFragment -> {
-                    navController.navigate(R.id.eventsFragment, null, options)
-                    true
-                }
-                R.id.usersFragment -> {
-                    navController.navigate(R.id.usersFragment, null, options)
-                    true
-                }
-                else -> false
-            }
+            navController.navigate(item.itemId, null, options)
+            true
         }
 
         navController.addOnDestinationChangedListener { _, destination, arguments ->
-            when (destination.id) {
-                R.id.postsFragment, R.id.eventsFragment -> {
-                    supportActionBar?.title = getString(R.string.app_name)
-                    motionLayoutBottomNav.visibility = View.VISIBLE
-                    motionLayoutBottomNav.transitionToState(R.id.expanded)
-                    fab.setImageResource(R.drawable.ic_add)
-                }
-                R.id.profile -> {
-                    val userId = arguments?.getLong("userId")
-                    supportActionBar?.title = if (userId == appAuth.authState.value.id) "Profile" else "User"
-                    motionLayoutBottomNav.visibility = View.VISIBLE
-                    motionLayoutBottomNav.transitionToState(R.id.expanded)
-                    fab.setImageResource(R.drawable.ic_add)
-                }
-                R.id.newPostFragment, R.id.newEventFragment, R.id.usersFragment, R.id.mapPickerFragment-> {
-                    supportActionBar?.title =  if (destination.id == R.id.newPostFragment) "New Post" else if (destination.id == R.id.newEventFragment) "New Event" else ""
-                    motionLayoutBottomNav.visibility = View.GONE
-                    motionLayoutBottomNav.transitionToState(R.id.collapsed)
-                    fab.visibility = View.GONE
-                    touchTarget.visibility = View.GONE
-                }
-                else -> {
-                    motionLayoutBottomNav.visibility = View.VISIBLE
-                    motionLayoutBottomNav.transitionToState(R.id.expanded)
-                    fab.visibility = View.GONE
-                    touchTarget.visibility = View.VISIBLE
+            supportActionBar?.title = when (destination.id) {
+                R.id.postsFragment, R.id.eventsFragment -> getString(R.string.app_name)
+                R.id.usersFragment -> getString(R.string.users)
+                R.id.profile -> ""
+                R.id.newPostFragment -> "New Post"
+                R.id.newEventFragment -> "New Event"
+                R.id.sign_In -> "Login"
+                R.id.sign_Up -> "Registration"
+                R.id.newJobFragment -> "New Job"
+                R.id.mapPickerFragment -> "Map"
+                R.id.postDetailsFragment -> "Post"
+                R.id.eventDetailsFragment -> "Event"
+                R.id.likersListFragment -> "Likers"
+                R.id.speakersListFragment -> "Speakers"
+                R.id.imagePreviewFragment -> "Image"
+                else -> ""
+            }
+
+            // Hide profile fab by default on every navigation
+            profileFab.isVisible = false
+
+            val isPrimaryScreen = destination.id in setOf(
+                R.id.postsFragment,
+                R.id.eventsFragment,
+                R.id.usersFragment
+            )
+            motionLayout.isVisible = isPrimaryScreen
+
+            if (isPrimaryScreen) {
+                when (destination.id) {
+                    R.id.postsFragment, R.id.eventsFragment -> {
+                        motionLayout.setState(R.id.state_unscrolled_fab_visible, -1, -1)
+                    }
+                    R.id.usersFragment -> {
+                        motionLayout.setState(R.id.state_fab_hidden, -1, -1)
+                    }
                 }
             }
-            invalidateOptionsMenu()
+
+            if (destination.id == R.id.profile) {
+                val userId = arguments?.getLong("userId", 0L) ?: 0L
+                if (appAuth.authState.value.id == userId && userId != 0L) {
+                    profileFab.isVisible = true
+                }
+            }
+
+            val isTopLevelDestination = destination.id in setOf( // Used for ActionBar home button
+                R.id.postsFragment,
+                R.id.eventsFragment,
+                R.id.usersFragment
+            )
+            supportActionBar?.setDisplayHomeAsUpEnabled(!isTopLevelDestination)
+            supportActionBar?.setHomeButtonEnabled(!isTopLevelDestination)
         }
 
         fab.setOnClickListener {
-            val isAuthenticated = appAuth.authState.value.token != null
-            if (!isAuthenticated) {
+            if (appAuth.authState.value.id == 0L) {
                 navController.navigate(R.id.sign_In)
-                return@setOnClickListener
+            } else {
+                when (navController.currentDestination?.id) {
+                    R.id.postsFragment -> navController.navigate(R.id.newPostFragment)
+                    R.id.eventsFragment -> navController.navigate(R.id.newEventFragment)
+                }
             }
+        }
 
-            when (navController.currentDestination?.id) {
-                R.id.postsFragment, R.id.eventsFragment -> {
-                    navController.navigate(R.id.chooserFragment)
-                }
-                R.id.profile -> {
-                    navController.navigate(R.id.newJobFragment)
-                }
+        profileFab.setOnClickListener {
+            when (sharedViewModel.profileTab.value) {
+                ru.netology.nework.dto.ProfileTab.WALL -> navController.navigate(R.id.newPostFragment)
+                ru.netology.nework.dto.ProfileTab.JOBS -> navController.navigate(R.id.newJobFragment)
             }
         }
 
@@ -157,44 +182,81 @@ class MainActivity : AppCompatActivity() {
                 }
             }
         }
+
+        lifecycleScope.launch {
+            lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                sharedViewModel.scrollDirection.collect {
+                    val currentId = navController.currentDestination?.id
+                    val transitionId = when (currentId) {
+                        R.id.postsFragment, R.id.eventsFragment -> R.id.transition_posts_events
+                        R.id.usersFragment -> R.id.transition_users
+                        else -> -1
+                    }
+                    if (transitionId != -1) {
+                        motionLayout.setTransition(transitionId)
+                        when (it) {
+                            ru.netology.nework.viewmodel.ScrollDirection.UP -> motionLayout.transitionToStart()
+                            ru.netology.nework.viewmodel.ScrollDirection.DOWN -> motionLayout.transitionToEnd()
+                        }
+                    }
+                }
+            }
+        }
     }
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
-        menuInflater.inflate(R.menu.main_menu, menu)
         return true
     }
 
     override fun onPrepareOptionsMenu(menu: Menu): Boolean {
-        val navController = findNavController(R.id.nav_host_fragment)
-        val currentDestinationId = navController.currentDestination?.id
+        val currentDestination = findNavController(R.id.nav_host_fragment).currentDestination
 
-        val toolbar: MaterialToolbar = findViewById(R.id.toolbar)
+        when (currentDestination?.id) {
+            R.id.postsFragment, R.id.eventsFragment, R.id.usersFragment -> {
+                menu.clear()
+                menuInflater.inflate(R.menu.main_menu, menu)
+                val accountItem = menu.findItem(R.id.action_account)
+                val submenu = accountItem.subMenu
+                val isAuthenticated = appAuth.authState.value.token != null
+                submenu?.findItem(R.id.sign_In)?.isVisible = !isAuthenticated
+                submenu?.findItem(R.id.sign_Up)?.isVisible = !isAuthenticated
+                submenu?.findItem(R.id.profile)?.isVisible = isAuthenticated
+                submenu?.findItem(R.id.action_logout)?.isVisible = isAuthenticated
+            }
 
-        if (currentDestinationId == R.id.postDetailsFragment) {
-            toolbar.overflowIcon = null
-        } else {
-            toolbar.overflowIcon = ContextCompat.getDrawable(this, R.drawable.ic_account)
+            R.id.newPostFragment, R.id.newEventFragment, R.id.mapPickerFragment -> {
+                menu.clear()
+                menuInflater.inflate(R.menu.save_menu, menu)
+            }
+
+            R.id.postDetailsFragment, R.id.eventDetailsFragment -> {
+                menu.clear()
+                menuInflater.inflate(R.menu.share_menu, menu)
+            }
+
+            R.id.profile -> {
+                val currentProfileId = sharedViewModel.displayedUserId.value
+                val currentAuthUserId = appAuth.authState.value.id
+                if (currentProfileId == currentAuthUserId) {
+                    menuInflater.inflate(R.menu.profile_owner_menu, menu)
+                } else {
+                    menu.clear()
+                    menuInflater.inflate(R.menu.share_menu, menu)
+                }
+            }
+
         }
 
-        val hideMenuItems = currentDestinationId in setOf(
-            R.id.mapPickerFragment,
-            R.id.newPostFragment,
-            R.id.newEventFragment
-        )
-
-        if (hideMenuItems) {
-            menu.findItem(R.id.sign_In)?.isVisible = false
-            menu.findItem(R.id.sign_Up)?.isVisible = false
-            menu.findItem(R.id.logout)?.isVisible = false
-            menu.findItem(R.id.profile)?.isVisible = false
-        } else {
-            val isAuthenticated = appAuth.authState.value.token != null
-            menu.findItem(R.id.sign_In)?.isVisible = !isAuthenticated
-            menu.findItem(R.id.sign_Up)?.isVisible = !isAuthenticated
-            menu.findItem(R.id.logout)?.isVisible = isAuthenticated
-            menu.findItem(R.id.profile)?.isVisible = isAuthenticated
+        if (currentDestination?.id == R.id.usersFragment) {
+            val isSelectionMode =
+                currentDestination?.arguments?.get("isSelectionMode")?.defaultValue as? Boolean
+                    ?: false
+            if (isSelectionMode) {
+                menu.clear()
+                menuInflater.inflate(R.menu.save_menu, menu)
+            }
         }
-        return true
+        return super.onPrepareOptionsMenu(menu)
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
@@ -209,11 +271,6 @@ class MainActivity : AppCompatActivity() {
                 true
             }
 
-            R.id.logout -> {
-                appAuth.removeAuth()
-                true
-            }
-
             R.id.profile -> {
                 val userId = appAuth.authState.value.id
                 findNavController(R.id.nav_host_fragment).navigate(
@@ -223,7 +280,17 @@ class MainActivity : AppCompatActivity() {
                 true
             }
 
+            R.id.action_logout -> {
+                appAuth.removeAuth()
+                findNavController(R.id.nav_host_fragment).navigate(R.id.postsFragment)
+                true
+            }
             else -> super.onOptionsItemSelected(item)
         }
+    }
+
+    override fun onSupportNavigateUp(): Boolean {
+        val navController = findNavController(R.id.nav_host_fragment)
+        return navController.navigateUp() || super.onSupportNavigateUp()
     }
 }

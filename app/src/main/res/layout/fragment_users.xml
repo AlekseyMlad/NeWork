@@ -5,6 +5,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:fitsSystemWindows="true"
+    android:background="@color/de_york"
     tools:context=".ui.fragment.UsersFragment">
 
     <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
@@ -16,6 +17,9 @@
             android:id="@+id/list"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
+            android:paddingTop="7dp"
+            android:clipToPadding="false"
+            android:background="@color/tea_green"
             app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
             tools:listitem="@layout/item_user" />
 

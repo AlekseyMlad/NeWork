@@ -46,7 +46,7 @@ interface ApiService {
     suspend fun participateInEvent(@Path("id") id: Long): Response<Event>
 
     @DELETE("events/{id}/participants")
-    suspend fun unparticipateInEvent(@Path("id") id: Long): Response<Event>
+    suspend fun unParticipateInEvent(@Path("id") id: Long): Response<Event>
 
     @GET("users")
     suspend fun getAllUsers(): Response<List<UserResponse>>
@@ -82,7 +82,4 @@ interface ApiService {
 
     @DELETE("my/jobs/{id}")
     suspend fun removeJobById(@Path("id") id: Long): Response<Unit>
-
-    @GET("my/jobs/{id}")
-    suspend fun getJobById(@Path("id") id: Long): Response<Job>
 }

@@ -1,9 +1,7 @@
 package ru.netology.nework.viewmodel
 
-import android.net.Uri
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
-import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.launch
@@ -12,7 +10,6 @@ import ru.netology.nework.dto.AttachmentType
 import ru.netology.nework.dto.Event
 import ru.netology.nework.model.MediaModel
 import ru.netology.nework.repository.EventRepository
-import java.io.File
 import javax.inject.Inject
 import ru.netology.nework.error.AppError
 
@@ -34,7 +31,7 @@ private val noMedia = MediaModel()
 class NewEventViewModel @Inject constructor(
     private val eventRepository: EventRepository,
     private val postRepository: PostRepository
-) : ViewModel() {
+) : BaseNewViewModel() {
 
     private val _event = MutableLiveData(empty)
     val edited: LiveData<Event> = _event
@@ -44,12 +41,6 @@ class NewEventViewModel @Inject constructor(
 
     private val _eventCreationFailed = MutableLiveData<AppError>()
     val eventCreationFailed: LiveData<AppError> = _eventCreationFailed
-
-    private val _media = MutableLiveData(noMedia)
-    val media: LiveData<MediaModel> = _media
-
-    private val _mediaError = MutableLiveData<String?>()
-    val mediaError: LiveData<String?> = _mediaError
 
     fun loadEvent(eventId: Long) {
         viewModelScope.launch {
@@ -62,7 +53,7 @@ class NewEventViewModel @Inject constructor(
         }
     }
 
-    fun save() {
+    override fun save() {
         edited.value?.let { event ->
             viewModelScope.launch {
                 try {
@@ -91,30 +82,6 @@ class NewEventViewModel @Inject constructor(
             return
         }
         _event.value = edited.value?.copy(content = text)
-    }
-
-    fun changeAuthorJob(authorJob: String) {
-        val text = authorJob.trim()
-        if (edited.value?.authorJob == text) {
-            return
-        }
-        _event.value = edited.value?.copy(authorJob = text)
-    }
-
-    fun changeMedia(uri: Uri?, file: File?, type: AttachmentType?) {
-        if (file != null && file.length() > 15 * 1024 * 1024) {
-            _mediaError.value = "File size exceeds 15MB"
-            return
-        }
-        _media.value = MediaModel(uri, file, type)
-    }
-
-    fun clearMedia() {
-        _media.value = noMedia
-    }
-
-    fun clearMediaError() {
-        _mediaError.value = null
     }
 
     fun setDatetime(year: Int, month: Int, dayOfMonth: Int, hourOfDay: Int, minute: Int) {

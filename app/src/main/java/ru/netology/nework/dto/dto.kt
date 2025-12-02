@@ -14,23 +14,39 @@ data class Coordinates(
     val long: Double,
 )
 
+interface FeedItem {
+    val id: Long
+    val authorId: Long
+    val author: String
+    val authorJob: String?
+    val authorAvatar: String?
+    val content: String
+    val published: String
+    val coords: Coordinates?
+    val link: String?
+    val likeOwnerIds: Set<Long>
+    val likedByMe: Boolean
+    val attachment: Attachment?
+    val users: Map<Long, UserPreview>
+}
+
 data class Post(
-    val id: Long,
-    val authorId: Long,
-    val author: String,
-    val authorJob: String? = null,
-    val authorAvatar: String? = null,
-    val content: String,
-    val published: String,
-    val coords: Coordinates? = null,
-    val link: String? = null,
+    override val id: Long,
+    override val authorId: Long,
+    override val author: String,
+    override val authorJob: String? = null,
+    override val authorAvatar: String? = null,
+    override val content: String,
+    override val published: String,
+    override val coords: Coordinates? = null,
+    override val link: String? = null,
     val mentionIds: Set<Long> = emptySet(),
     val mentionedMe: Boolean = false,
-    val likeOwnerIds: Set<Long> = emptySet(),
-    val likedByMe: Boolean = false,
-    val attachment: Attachment? = null,
-    val users: Map<Long, UserPreview> = emptyMap(),
-)
+    override val likeOwnerIds: Set<Long> = emptySet(),
+    override val likedByMe: Boolean = false,
+    override val attachment: Attachment? = null,
+    override val users: Map<Long, UserPreview> = emptyMap(),
+) : FeedItem
 
 data class UserPreview(
     val id: Long,
@@ -42,6 +58,7 @@ data class Token(
     val id: Long,
     val token: String,
     val avatar: String? = null,
+    val name: String? = null,
 )
 
 data class Job(
@@ -64,27 +81,27 @@ enum class EventType {
 }
 
 data class Event(
-    val id: Long,
-    val authorId: Long,
-    val author: String,
-    val authorJob: String? = null,
-    val authorAvatar: String? = null,
-    val content: String,
+    override val id: Long,
+    override val authorId: Long,
+    override val author: String,
+    override val authorJob: String? = null,
+    override val authorAvatar: String? = null,
+    override val content: String,
     val datetime: String,
-    val published: String,
-    val coords: Coordinates? = null,
+    override val published: String,
+    override val coords: Coordinates? = null,
     val type: EventType,
-    val likeOwnerIds: Set<Long> = emptySet(),
-    val likedByMe: Boolean = false,
+    override val likeOwnerIds: Set<Long> = emptySet(),
+    override val likedByMe: Boolean = false,
     val speakerIds: Set<Long> = emptySet(),
     val participantsIds: Set<Long> = emptySet(),
     val participatedByMe: Boolean = false,
-    val attachment: Attachment? = null,
-    val link: String? = null,
-    val speakers: List<UserPreview> = emptyList(),
-    val participants: List<UserPreview> = emptyList(),
-    val users: Map<Long, UserPreview> = emptyMap(),
-)
+    override val attachment: Attachment? = null,
+    override val link: String? = null,
+    val speakers: List<UserPreview>? = null,
+    val participants: List<UserPreview>? = null,
+    override val users: Map<Long, UserPreview> = emptyMap(),
+) : FeedItem
 
 data class UserResponse(
     val id: Long,
@@ -92,3 +109,5 @@ data class UserResponse(
     val name: String,
     val avatar: String? = null,
 )
+
+fun UserResponse.toPreview() = UserPreview(id, name, avatar)

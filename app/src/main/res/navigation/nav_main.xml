@@ -4,6 +4,54 @@
     android:id="@+id/nav_main"
     app:startDestination="@id/postsFragment">
 
+    <action
+        android:id="@+id/action_postsFragment_to_postDetailsFragment"
+        app:destination="@id/postDetailsFragment" />
+
+    <action
+        android:id="@+id/action_postsFragment_to_newPostFragment"
+        app:destination="@id/newPostFragment" />
+
+    <action
+        android:id="@+id/action_eventsFragment_to_newEventFragment"
+        app:destination="@id/newEventFragment" />
+
+    <action
+        android:id="@+id/action_eventsFragment_to_eventDetailsFragment"
+        app:destination="@id/eventDetailsFragment" />
+
+    <action
+        android:id="@+id/action_usersFragment_to_userDetailsFragment"
+        app:destination="@id/profile" />
+
+    <action
+        android:id="@+id/action_userJobsFragment_to_newJobFragment"
+        app:destination="@id/newJobFragment" />
+
+    <action
+        android:id="@+id/action_global_editPostFragment"
+        app:destination="@id/newPostFragment" />
+
+    <action
+        android:id="@+id/action_global_editEventFragment"
+        app:destination="@id/newEventFragment" />
+
+    <action
+        android:id="@+id/action_global_userDetailsFragment"
+        app:destination="@id/profile" />
+
+    <action
+        android:id="@+id/action_global_newPostFragment"
+        app:destination="@id/newPostFragment" />
+
+    <action
+        android:id="@+id/action_global_imagePreviewFragment"
+        app:destination="@id/imagePreviewFragment" />
+
+    <action
+        android:id="@+id/action_global_signInFragment"
+        app:destination="@id/sign_In" />
+
     <fragment
         android:id="@+id/postsFragment"
         android:name="ru.netology.nework.ui.fragment.PostsFragment"
@@ -50,6 +98,9 @@
         <action
             android:id="@+id/action_newPostFragment_to_mapPickerFragment"
             app:destination="@id/mapPickerFragment" />
+        <action
+            android:id="@+id/action_newPostFragment_to_mentionedListFragment"
+            app:destination="@id/userPickerFragment" />
     </fragment>
 
     <fragment
@@ -63,6 +114,18 @@
         <action
             android:id="@+id/action_postDetailsFragment_to_likersListFragment"
             app:destination="@id/likersListFragment" />
+        <action
+            android:id="@+id/action_postDetailsFragment_to_mentionedListFragment"
+            app:destination="@id/mentionedListFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/mentionedListFragment"
+        android:name="ru.netology.nework.ui.fragment.MentionedListFragment"
+        android:label="MentionedListFragment">
+        <argument
+            android:name="mentionedIds"
+            app:argType="long[]" />
     </fragment>
 
     <fragment
@@ -85,6 +148,9 @@
         <action
             android:id="@+id/action_newEventFragment_to_mapPickerFragment"
             app:destination="@id/mapPickerFragment" />
+        <action
+            android:id="@+id/action_newEventFragment_to_mentionedListFragment"
+            app:destination="@id/userPickerFragment" />
     </fragment>
 
     <fragment
@@ -101,6 +167,18 @@
         <action
             android:id="@+id/action_eventDetailsFragment_to_speakersListFragment"
             app:destination="@id/speakersListFragment" />
+        <action
+            android:id="@+id/action_eventDetailsFragment_to_participantsListFragment"
+            app:destination="@id/participantsListFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/participantsListFragment"
+        android:name="ru.netology.nework.ui.fragment.ParticipantsListFragment"
+        android:label="ParticipantsListFragment">
+        <argument
+            android:name="participantIds"
+            app:argType="long[]" />
     </fragment>
 
     <fragment
@@ -120,6 +198,9 @@
             android:name="userId"
             app:argType="long"
             android:defaultValue="0L" />
+        <action
+            android:id="@+id/action_profile_to_newJobFragment"
+            app:destination="@id/newJobFragment" />
     </fragment>
 
     <fragment
@@ -137,52 +218,18 @@
         android:name="ru.netology.nework.ui.fragment.MapPickerFragment"
         android:label="MapPickerFragment" />
 
-    <action
-        android:id="@+id/action_postsFragment_to_postDetailsFragment"
-        app:destination="@id/postDetailsFragment" />
-
-    <action
-        android:id="@+id/action_postsFragment_to_newPostFragment"
-        app:destination="@id/newPostFragment" />
-
-    <action
-        android:id="@+id/action_eventsFragment_to_newEventFragment"
-        app:destination="@id/newEventFragment" />
-
-    <action
-        android:id="@+id/action_eventsFragment_to_eventDetailsFragment"
-        app:destination="@id/eventDetailsFragment" />
-
-    <action
-        android:id="@+id/action_usersFragment_to_userDetailsFragment"
-        app:destination="@id/profile" />
-
-    <action
-        android:id="@+id/action_userJobsFragment_to_newJobFragment"
-        app:destination="@id/newJobFragment" />
-
-    <action
-        android:id="@+id/action_global_editPostFragment"
-        app:destination="@id/newPostFragment" />
-
-    <action
-        android:id="@+id/action_global_editEventFragment"
-        app:destination="@id/newEventFragment" />
-
-    <action
-        android:id="@+id/action_global_userDetailsFragment"
-        app:destination="@id/profile" />
+    <fragment
+        android:id="@+id/imagePreviewFragment"
+        android:name="ru.netology.nework.ui.fragment.ImagePreviewFragment"
+        android:label="ImagePreviewFragment">
+        <argument
+            android:name="imageUrl"
+            app:argType="string" />
+    </fragment>
 
     <fragment
-        android:id="@+id/chooserFragment"
-        android:name="ru.netology.nework.ui.fragment.ChooserFragment"
-        android:label="ChooserFragment">
-        <action
-            android:id="@+id/action_chooserFragment_to_newPostFragment"
-            app:destination="@id/newPostFragment" />
-        <action
-            android:id="@+id/action_chooserFragment_to_newEventFragment"
-            app:destination="@id/newEventFragment" />
-    </fragment>
+        android:id="@+id/userPickerFragment"
+        android:name="ru.netology.nework.ui.fragment.UserPickerFragment"
+        android:label="UserPickerFragment" />
 
 </navigation>

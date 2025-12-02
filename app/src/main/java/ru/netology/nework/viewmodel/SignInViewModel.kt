@@ -29,7 +29,8 @@ class SignInViewModel @Inject constructor(
             _data.value = SignInState(loading = true)
             try {
                 val token = userRepository.login(login, pass)
-                appAuth.setAuth(token.id, token.token, token.avatar)
+                val user = userRepository.getUserById(token.id)
+                appAuth.setAuth(token.id, token.token, token.avatar, user.name)
                 _data.value = SignInState(success = true)
             } catch (e: AppError) {
                 if (e is AppError.ApiError && e.status == 400) {

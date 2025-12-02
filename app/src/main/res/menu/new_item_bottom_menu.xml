@@ -21,4 +21,9 @@
         android:icon="@drawable/ic_location"
         android:title="Location"
         app:showAsAction="ifRoom" />
+    <item
+        android:id="@+id/action_add_options"
+        android:icon="@drawable/ic_add"
+        android:title="Options"
+        app:showAsAction="ifRoom" />
 </menu>

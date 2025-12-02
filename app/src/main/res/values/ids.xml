@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <item name="scroll_transition_fab_shown" type="id" />
+    <item name="scroll_transition_fab_hidden" type="id" />
+    <item name="state_unscrolled_fab_shown" type="id" />
+    <item name="state_scrolled_fab_shown" type="id" />
+    <item name="state_unscrolled_fab_hidden" type="id" />
+    <item name="state_scrolled_fab_hidden" type="id" />
+    <item name="state_my_profile_unscrolled" type="id" />
+    <item name="action_confirm" type="id" />
+</resources>
