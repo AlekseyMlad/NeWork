@@ -37,7 +37,7 @@ class NewJobFragment : Fragment() {
                 timeZone = java.util.TimeZone.getTimeZone("UTC")
             }
 
-            if (!it.start.isNullOrBlank()) {
+            if (it.start.isNotBlank()) {
                 val date = isoFormat.parse(it.start)
                 binding.start.setText(date?.let { d -> simpleDateFormat.format(d) } ?: "")
             }
@@ -71,7 +71,6 @@ class NewJobFragment : Fragment() {
             val company = binding.company.text.toString()
             val position = binding.position.text.toString()
             val link = binding.link.text.toString().takeIf { it.isNotBlank() }
-
             val startDate = viewModel.edited.value?.start ?: ""
             val endDate = viewModel.edited.value?.finish
 

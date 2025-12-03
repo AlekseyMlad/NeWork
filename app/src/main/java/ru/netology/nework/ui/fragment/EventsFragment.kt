@@ -30,7 +30,6 @@ class EventsFragment : FeedFragment<Event>(), OnInteractionListener {
     @Inject
     lateinit var appAuth: AppAuth
 
-
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         viewLifecycleOwner.lifecycleScope.launch {

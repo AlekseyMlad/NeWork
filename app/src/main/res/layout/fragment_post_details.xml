@@ -147,6 +147,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:adjustViewBounds="true"
+                android:contentDescription="@string/video_thumbnail_cd"
                 android:visibility="gone"
                 tools:src="@tools:sample/backgrounds/scenic" />
 

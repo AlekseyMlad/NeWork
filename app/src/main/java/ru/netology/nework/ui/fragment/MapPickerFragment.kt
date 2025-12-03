@@ -74,10 +74,6 @@ class MapPickerFragment : Fragment(), UserLocationObjectListener, InputListener 
         return binding.root
     }
 
-
-
-
-
     override fun onStart() {
         super.onStart()
         binding.map.onStart()

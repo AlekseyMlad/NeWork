@@ -22,10 +22,9 @@ class UserViewModel @Inject constructor(
     val data: LiveData<FeedModelState> = _data
 
     protected val _errorEvent = SingleLiveEvent<AppError>()
-    val errorEvent: LiveData<AppError> = _errorEvent
 
     init {
-        load(0L) // Load with a dummy ID, or handle appropriately
+        load(0L)
     }
 
     fun load(id: Long) = loadData(

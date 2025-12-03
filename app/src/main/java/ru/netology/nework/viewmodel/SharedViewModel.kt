@@ -27,17 +27,10 @@ class SharedViewModel @Inject constructor() : ViewModel() {
     private val _actionEvent = SingleLiveEvent<ActionEvent>()
     val actionEvent: LiveData<ActionEvent> = _actionEvent
 
-    private val _selectedUsers = SingleLiveEvent<List<Long>>()
-    val selectedUsers: LiveData<List<Long>> = _selectedUsers
-
     private val _fabVisibility = MutableStateFlow(false)
-    val fabVisibility = _fabVisibility.asStateFlow()
 
     private val _displayedUserId = MutableStateFlow<Long?>(null)
     val displayedUserId: StateFlow<Long?> = _displayedUserId.asStateFlow()
-
-    private val _viewingProfileId = MutableStateFlow<Long?>(null)
-    val viewingProfileId: StateFlow<Long?> = _viewingProfileId.asStateFlow()
 
     private val _scrollDirection = MutableSharedFlow<ScrollDirection>()
     val scrollDirection: SharedFlow<ScrollDirection> = _scrollDirection.asSharedFlow()
@@ -57,10 +50,6 @@ class SharedViewModel @Inject constructor() : ViewModel() {
         _scrollDirection.emit(direction)
     }
 
-    fun setViewingProfileId(id: Long?) {
-        _viewingProfileId.value = id
-    }
-
     fun setDisplayedUserId(id: Long?) {
         _displayedUserId.value = id
     }
@@ -75,9 +64,5 @@ class SharedViewModel @Inject constructor() : ViewModel() {
 
     fun postActionEvent(event: ActionEvent) {
         _actionEvent.value = event
-    }
-
-    fun setSelectedUsers(userIds: List<Long>) {
-        _selectedUsers.value = userIds
     }
 }

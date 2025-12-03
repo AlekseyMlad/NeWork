@@ -20,7 +20,6 @@ import ru.netology.nework.dto.DisplayableItem
 import ru.netology.nework.dto.UserItem
 import ru.netology.nework.viewmodel.ScrollDirection
 import ru.netology.nework.viewmodel.UserViewModel
-import ru.netology.nework.model.FeedModelState
 
 @AndroidEntryPoint
 class UsersFragment : Fragment() {

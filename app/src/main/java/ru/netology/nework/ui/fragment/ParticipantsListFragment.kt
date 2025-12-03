@@ -12,7 +12,6 @@ import ru.netology.nework.adapter.UsersAdapter
 import ru.netology.nework.databinding.FragmentParticipantsListBinding
 import ru.netology.nework.viewmodel.UserViewModel
 import ru.netology.nework.dto.toPreview
-import ru.netology.nework.model.FeedModelState
 
 @AndroidEntryPoint
 class ParticipantsListFragment : Fragment() {

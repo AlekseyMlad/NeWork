@@ -10,7 +10,6 @@ import okhttp3.RequestBody.Companion.asRequestBody
 import ru.netology.nework.dto.Attachment
 import ru.netology.nework.dto.AttachmentType
 import ru.netology.nework.dto.Post
-import ru.netology.nework.model.MediaModel
 import ru.netology.nework.repository.PostRepository
 import javax.inject.Inject
 import ru.netology.nework.error.AppError
@@ -22,8 +21,6 @@ private val empty = Post(
     content = "",
     published = "",
 )
-
-private val noMedia = MediaModel()
 
 @HiltViewModel
 class NewPostViewModel @Inject constructor(
@@ -67,10 +64,6 @@ class NewPostViewModel @Inject constructor(
                 }
             }
         }
-    }
-
-    fun clearCoordinates() {
-        _post.value = edited.value?.copy()
     }
 
     fun changeContent(content: String) {

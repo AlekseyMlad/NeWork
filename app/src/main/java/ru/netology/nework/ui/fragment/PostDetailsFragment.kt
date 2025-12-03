@@ -16,7 +16,6 @@ import coil.load
 import kotlinx.coroutines.launch
 import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.common.MediaItem
-import java.time.OffsetDateTime
 import com.google.android.material.imageview.ShapeableImageView
 import com.yandex.mapkit.MapKitFactory
 import com.yandex.mapkit.geometry.Point
@@ -29,6 +28,7 @@ import ru.netology.nework.dto.AttachmentType
 import ru.netology.nework.dto.UserPreview
 import ru.netology.nework.util.PlayerLifecycleObserver
 import ru.netology.nework.util.AvatarGenerator
+import ru.netology.nework.util.VideoUtils
 import ru.netology.nework.viewmodel.PostDetailsViewModel
 import ru.netology.nework.viewmodel.PostViewModel
 import javax.inject.Inject
@@ -42,13 +42,11 @@ class PostDetailsFragment : Fragment() {
     private val viewModel: PostDetailsViewModel by viewModels()
     private val postViewModel: PostViewModel by activityViewModels()
 
-
     private var _binding: FragmentPostDetailsBinding? = null
     private val binding get() = _binding!!
 
     private var player: ExoPlayer? = null
     private lateinit var playerObserver: PlayerLifecycleObserver
-
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -189,7 +187,7 @@ class PostDetailsFragment : Fragment() {
                         binding.videoPlayButton.isVisible = true
 
                         viewLifecycleOwner.lifecycleScope.launch {
-                            val thumbnail = ru.netology.nework.util.VideoUtils.extractThumbnail(post.attachment.url)
+                            val thumbnail = VideoUtils.extractThumbnail(post.attachment.url)
                             if (thumbnail != null) {
                                 binding.videoThumbnail.setImageBitmap(thumbnail)
                             }
@@ -273,14 +271,12 @@ class PostDetailsFragment : Fragment() {
                                 findNavController().navigateUp()
                                 true
                             }
-
                             else -> false
                         }
                     }
                 }.show()
             }
         }
-
         return binding.root
     }
 

@@ -12,7 +12,6 @@ abstract class BaseNewViewModel : ViewModel() {
 
     abstract fun save()
 
-
     protected val _media = MutableLiveData(MediaModel())
     val media: LiveData<MediaModel>
         get() = _media

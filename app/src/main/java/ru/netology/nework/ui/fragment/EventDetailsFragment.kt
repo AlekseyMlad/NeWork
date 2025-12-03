@@ -20,6 +20,7 @@ import com.google.android.material.imageview.ShapeableImageView
 import com.yandex.mapkit.MapKitFactory
 import com.yandex.mapkit.geometry.Point
 import com.yandex.mapkit.map.CameraPosition
+import com.yandex.runtime.image.ImageProvider
 import dagger.hilt.android.AndroidEntryPoint
 import ru.netology.nework.R
 import ru.netology.nework.auth.AppAuth
@@ -41,7 +42,6 @@ class EventDetailsFragment : Fragment() {
 
     private val viewModel: EventDetailsViewModel by viewModels()
     private val eventViewModel: EventViewModel by activityViewModels()
-
 
     private var _binding: FragmentEventDetailsBinding? = null
     private val binding get() = _binding!!
@@ -175,7 +175,7 @@ class EventDetailsFragment : Fragment() {
                 )
                 map.mapObjects.addPlacemark().apply {
                     geometry = Point(coords.lat, coords.long)
-                    setIcon(com.yandex.runtime.image.ImageProvider.fromResource(requireContext(), R.drawable.ic_location_on))
+                    setIcon(ImageProvider.fromResource(requireContext(), R.drawable.ic_location_on))
                 }
             } ?: run {
                 binding.map.isVisible = false

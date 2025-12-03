@@ -59,7 +59,7 @@ android {
 
 dependencies {
 
-    implementation("com.yandex.android:maps.mobile:4.19.0-navikit")
+    implementation(libs.yandex.maps)
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.appcompat)
     implementation(libs.material)
@@ -82,10 +82,11 @@ dependencies {
     implementation(libs.coil.kt)
     implementation(libs.androidx.swiperefreshlayout)
     implementation(libs.kotlinx.coroutines.android)
-    implementation("com.google.firebase:firebase-bom:34.4.0")
+    implementation(platform(libs.firebase.bom))
     implementation(libs.imagepicker)
-    implementation("androidx.media3:media3-exoplayer:1.3.1")
-    implementation("androidx.media3:media3-ui:1.3.1")
+    implementation(libs.media3.exoplayer)
+    implementation(libs.media3.ui)
+    implementation(libs.androidx.security.crypto)
 
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)

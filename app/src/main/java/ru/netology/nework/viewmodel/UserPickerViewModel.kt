@@ -21,7 +21,6 @@ class UserPickerViewModel @Inject constructor(
     val data: LiveData<List<UserResponse>> = _data
 
     private val _dataState = MutableLiveData<FeedModelState>()
-    val dataState: LiveData<FeedModelState> = _dataState
 
     private val _selectedUserIds = MutableLiveData<Set<Long>>(emptySet())
     val selectedUserIds: LiveData<Set<Long>> = _selectedUserIds

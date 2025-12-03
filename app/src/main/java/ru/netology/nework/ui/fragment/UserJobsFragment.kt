@@ -1,5 +1,6 @@
 package ru.netology.nework.ui.fragment
 
+import android.net.Uri
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -24,7 +25,6 @@ import ru.netology.nework.dto.JobItem
 import ru.netology.nework.viewmodel.UserJobsViewModel
 import javax.inject.Inject
 import androidx.core.view.isVisible
-import ru.netology.nework.model.FeedModelState
 
 @AndroidEntryPoint
 class UserJobsFragment : Fragment(), OnInteractionListener {
@@ -124,7 +124,7 @@ class UserJobsFragment : Fragment(), OnInteractionListener {
     override fun onItemClick(item: DisplayableItem) {
         if (item !is JobItem) return
         item.job.link?.let { url ->
-            val intent = android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(url))
+            val intent = android.content.Intent(android.content.Intent.ACTION_VIEW, Uri.parse(url))
             requireContext().startActivity(intent)
         }
     }

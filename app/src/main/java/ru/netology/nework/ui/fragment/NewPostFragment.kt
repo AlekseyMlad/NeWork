@@ -43,7 +43,6 @@ class NewPostFragment : BaseNewFragment<FragmentNewPostBinding>() {
                 findNavController().navigate(R.id.action_newPostFragment_to_mentionedListFragment)
             }
             else -> {
-                // No-op for other actions not specific to NewPostFragment
             }
         }
     }
@@ -63,7 +62,6 @@ class NewPostFragment : BaseNewFragment<FragmentNewPostBinding>() {
                 menu.clear()
                 menuInflater.inflate(R.menu.save_menu, menu)
             }
-
             override fun onMenuItemSelected(menuItem: MenuItem): Boolean {
                 return when (menuItem.itemId) {
                     R.id.save -> {
@@ -92,7 +90,6 @@ class NewPostFragment : BaseNewFragment<FragmentNewPostBinding>() {
                 }
             }
         }
-
 
         binding.editText.addTextChangedListener(object : TextWatcher {
             override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
@@ -151,8 +148,6 @@ class NewPostFragment : BaseNewFragment<FragmentNewPostBinding>() {
             }
         }
 
-
-
         viewModel.mediaError.observe(viewLifecycleOwner) { error ->
             error?.let {
                 Snackbar.make(binding.root, it, Snackbar.LENGTH_LONG).show()
@@ -172,8 +167,6 @@ class NewPostFragment : BaseNewFragment<FragmentNewPostBinding>() {
             val userIds = bundle.getLongArray("userIds")
             viewModel.setMentioned(userIds?.toList())
         }
-
-
     }
 
     override fun onStart() {

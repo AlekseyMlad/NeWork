@@ -18,7 +18,7 @@
             android:id="@+id/avatar"
             android:layout_width="48dp"
             android:layout_height="48dp"
-            android:contentDescription="Author avatar"
+            android:contentDescription="@string/author_avatar_cd"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
             app:shapeAppearanceOverlay="@style/ShapeAppearanceOverlay.App.CornerSize50Percent"
@@ -73,6 +73,7 @@
             android:layout_width="0dp"
             android:layout_height="200dp"
             android:layout_marginTop="8dp"
+            android:contentDescription="@string/attachment"
             android:visibility="gone"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
@@ -93,6 +94,7 @@
                 android:id="@+id/video_thumbnail"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
+                android:contentDescription="@string/video_thumbnail_cd"
                 android:scaleType="centerCrop"
                 android:visibility="gone"
                 tools:src="@tools:sample/backgrounds/scenic" />
@@ -109,6 +111,7 @@
                 android:layout_width="80dp"
                 android:layout_height="80dp"
                 android:layout_gravity="center"
+                android:contentDescription="@string/play_video"
                 android:src="@drawable/ic_play"
                 android:visibility="gone" />
         </FrameLayout>

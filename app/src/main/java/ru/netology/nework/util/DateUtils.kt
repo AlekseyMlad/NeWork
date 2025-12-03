@@ -10,7 +10,7 @@ fun formatDate(isoDate: String): String {
     return try {
         val odt = OffsetDateTime.parse(isoDate, DateTimeFormatter.ISO_OFFSET_DATE_TIME)
         outputFormat.format(odt)
-    } catch (e: DateTimeParseException) {
+    } catch (_: DateTimeParseException) {
         try {
             val odt = OffsetDateTime.parse(isoDate + "+00:00", DateTimeFormatter.ISO_OFFSET_DATE_TIME)
             outputFormat.format(odt)

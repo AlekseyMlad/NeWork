@@ -1,6 +1,7 @@
 package ru.netology.nework.auth
 
 import android.content.SharedPreferences
+import androidx.core.content.edit
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import javax.inject.Inject
@@ -21,7 +22,7 @@ class AppAuth @Inject constructor(
 
         if (token == null || id == 0L) {
             _authState.value = AuthState()
-            prefs.edit().clear().apply()
+            prefs.edit { clear() }
         } else {
             _authState.value = AuthState(id, token, avatar, name)
         }
@@ -30,27 +31,29 @@ class AppAuth @Inject constructor(
     @Synchronized
     fun setAuth(id: Long, token: String, avatar: String?, name: String?) {
         _authState.value = AuthState(id, token, avatar, name)
-        prefs.edit()
-            .putLong(ID_KEY, id)
-            .putString(TOKEN_KEY, token)
-            .putString(AVATAR_KEY, avatar)
-            .putString(NAME_KEY, name)
-            .apply()
+        prefs.edit {
+            putLong(ID_KEY, id)
+            putString(TOKEN_KEY, token)
+            putString(AVATAR_KEY, avatar)
+            putString(NAME_KEY, name)
+        }
     }
 
     @Synchronized
     fun setAvatar(avatar: String?) {
         val currentState = _authState.value
         _authState.value = currentState.copy(avatar = avatar)
-        prefs.edit()
-            .putString(AVATAR_KEY, avatar)
-            .apply()
+        prefs.edit {
+            putString(AVATAR_KEY, avatar)
+        }
     }
 
     @Synchronized
     fun removeAuth() {
         _authState.value = AuthState()
-        prefs.edit().clear().apply()
+        prefs.edit {
+            clear()
+        }
     }
 
     companion object {

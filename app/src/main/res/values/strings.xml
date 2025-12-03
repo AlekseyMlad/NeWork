@@ -80,8 +80,6 @@
     <string name="event_datetime_hint">Event Date and Time</string>
     <string name="event_speakers_hint">Event Speakers</string>
     <string name="add_avatar">Add/Remove Avatar</string>
-    <string name="likers">Likers</string>
-    <string name="add">Add</string>
     <string name="remove_job_title">Remove job</string>
     <string name="remove_job_confirmation">Are you sure you want to remove this job?</string>
     <string name="cancel">Cancel</string>
@@ -93,4 +91,10 @@
     <string name="create">Create</string>
     <string name="type">Type</string>
     <string name="choose_users_title">Choose users</string>
+    <string name="date_range">%1$s - %2$s</string>
+    <string name="name_hint">Name</string>
+    <string name="confirm_password_hint">Confirm Password</string>
+    <string name="options">Options</string>
+    <string name="author_avatar_cd">Author avatar</string>
+    <string name="video_thumbnail_cd">Video thumbnail</string>
 </resources>

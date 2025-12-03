@@ -8,11 +8,9 @@ import kotlinx.coroutines.launch
 import okhttp3.RequestBody.Companion.asRequestBody
 import ru.netology.nework.dto.AttachmentType
 import ru.netology.nework.dto.Event
-import ru.netology.nework.model.MediaModel
 import ru.netology.nework.repository.EventRepository
 import javax.inject.Inject
 import ru.netology.nework.error.AppError
-
 import ru.netology.nework.repository.PostRepository
 
 private val empty = Event(
@@ -24,8 +22,6 @@ private val empty = Event(
     published = "",
     type = ru.netology.nework.dto.EventType.ONLINE,
 )
-
-private val noMedia = MediaModel()
 
 @HiltViewModel
 class NewEventViewModel @Inject constructor(
@@ -70,10 +66,6 @@ class NewEventViewModel @Inject constructor(
                 }
             }
         }
-    }
-
-    fun clearCoordinates() {
-        _event.value = edited.value?.copy(coords = null)
     }
 
     fun changeContent(content: String) {

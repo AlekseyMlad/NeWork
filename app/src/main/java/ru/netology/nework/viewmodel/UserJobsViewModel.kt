@@ -31,7 +31,6 @@ class UserJobsViewModel @Inject constructor(
         viewModelScope.launch {
             _data.value = FeedModelState(loading = true)
             try {
-                // This is a bit of a workaround as observeData is not ideal here, but preserves original logic
                 viewModelScope.launch {
                     repository.getJobs(id).collectLatest {
                         _data.value = FeedModelState(items = it.map { ru.netology.nework.dto.JobItem(it) }, empty = it.isEmpty())
@@ -51,7 +50,7 @@ class UserJobsViewModel @Inject constructor(
         viewModelScope.launch {
             try {
                 repository.removeJobById(id)
-                load(currentUserId) // Reload jobs for the current user
+                load(currentUserId)
             } catch (e: Exception) {
                 _data.value = _data.value?.copy(error = AppError.from(e))
             }
@@ -59,10 +58,8 @@ class UserJobsViewModel @Inject constructor(
     }
 
     fun likeById(id: Long) {
-        // Not applicable to jobs
     }
 
     fun unlikeById(id: Long) {
-        // Not applicable to jobs
     }
 }

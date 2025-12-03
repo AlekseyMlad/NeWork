@@ -109,8 +109,6 @@ class UserDetailsFragment : Fragment() {
             }
         }
     }
-    
-
 
     override fun onDestroyView() {
         super.onDestroyView()

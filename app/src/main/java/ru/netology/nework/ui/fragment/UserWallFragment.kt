@@ -25,7 +25,6 @@ import ru.netology.nework.dto.DisplayableItem
 import ru.netology.nework.dto.PostItem
 import ru.netology.nework.viewmodel.UserWallViewModel
 import javax.inject.Inject
-import ru.netology.nework.model.FeedModelState
 
 @AndroidEntryPoint
 class UserWallFragment : Fragment(), OnInteractionListener {

@@ -11,7 +11,6 @@ import ru.netology.nework.repository.EventRepository
 import ru.netology.nework.repository.EventRepositoryImpl
 import ru.netology.nework.repository.PostRepository
 import javax.inject.Singleton
-
 import ru.netology.nework.repository.JobRepository
 import ru.netology.nework.repository.JobRepositoryImpl
 

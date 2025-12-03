@@ -14,6 +14,7 @@ import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
 import com.google.android.material.snackbar.Snackbar
 import ru.netology.nework.R
+import ru.netology.nework.dto.ActionEvent
 import ru.netology.nework.dto.AttachmentType
 import ru.netology.nework.util.toFile
 import ru.netology.nework.util.getFileSize
@@ -83,7 +84,7 @@ abstract class BaseNewFragment<B : androidx.viewbinding.ViewBinding> : Fragment(
         savedInstanceState: Bundle?
     ): View {
         _binding = inflateBinding(inflater, container)
-        setupSharedViewModelObservers() // Re-inserted call
+        setupSharedViewModelObservers()
         return binding.root
     }
 
@@ -111,21 +112,19 @@ abstract class BaseNewFragment<B : androidx.viewbinding.ViewBinding> : Fragment(
         attachmentLauncher.launch("*/*")
     }
 
-    // Re-inserted method
-    protected open fun handleCustomAction(action: ru.netology.nework.dto.ActionEvent) {
-        // Overridden by subclasses for specific actions
+    protected open fun handleCustomAction(action: ActionEvent) {
     }
 
     private fun setupSharedViewModelObservers() {
         sharedViewModel.actionEvent.observe(viewLifecycleOwner) {
             when (it) {
-                ru.netology.nework.dto.ActionEvent.TAKE_PHOTO -> launchTakePhoto()
-                ru.netology.nework.dto.ActionEvent.ATTACH_FILE -> launchAttachFile()
-                ru.netology.nework.dto.ActionEvent.SAVE_POST, ru.netology.nework.dto.ActionEvent.SAVE_EVENT -> viewModel.save()
-                ru.netology.nework.dto.ActionEvent.ADD_PEOPLE -> {
+                ActionEvent.TAKE_PHOTO -> launchTakePhoto()
+                ActionEvent.ATTACH_FILE -> launchAttachFile()
+                ActionEvent.SAVE_POST, ActionEvent.SAVE_EVENT -> viewModel.save()
+                ActionEvent.ADD_PEOPLE -> {
                     findNavController().navigate(R.id.usersFragment, Bundle().apply { putBoolean("isSelectionMode", true) })
                 }
-                ru.netology.nework.dto.ActionEvent.ADD_LOCATION -> {
+                ActionEvent.ADD_LOCATION -> {
                     findNavController().navigate(mapActionId)
                 }
                 else -> handleCustomAction(it)

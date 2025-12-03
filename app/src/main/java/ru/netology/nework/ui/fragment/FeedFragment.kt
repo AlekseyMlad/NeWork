@@ -67,7 +67,6 @@ abstract class FeedFragment<T : FeedItem> : Fragment() {
             binding.emptyText.isVisible = state.empty
         }
 
-
         binding.retryButton.setOnClickListener {
             viewModel.load()
         }
@@ -76,8 +75,6 @@ abstract class FeedFragment<T : FeedItem> : Fragment() {
             viewModel.load()
             binding.swiperefresh.isRefreshing = false
         }
-
-
         return binding.root
     }
 

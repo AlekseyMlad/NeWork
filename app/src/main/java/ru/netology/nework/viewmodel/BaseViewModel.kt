@@ -13,8 +13,6 @@ import ru.netology.nework.model.FeedModelState
 import ru.netology.nework.repository.FeedRepository
 import ru.netology.nework.util.SingleLiveEvent
 
-
-
 abstract class BaseViewModel<T : FeedItem, R : FeedRepository<T>>(
     protected val repository: R,
     private val mapper: (T) -> DisplayableItem

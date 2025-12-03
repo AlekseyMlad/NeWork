@@ -336,7 +336,7 @@ class FeedAdapter(private val onInteractionListener: OnInteractionListener) :
             binding.position.text = job.position
             val formattedStart = formatDate(job.start)
             val formattedFinish = job.finish?.let { formatDate(it) } ?: "..."
-            binding.experience.text = "$formattedStart - $formattedFinish"
+            binding.experience.text = binding.root.context.getString(R.string.date_range, formattedStart, formattedFinish)
 
             job.link?.let {
                 binding.link.text = it
@@ -364,7 +364,7 @@ class FeedAdapter(private val onInteractionListener: OnInteractionListener) :
 }
 
 abstract class BaseViewHolder(
-    itemView: android.view.View,
+    itemView: View,
 ) : RecyclerView.ViewHolder(itemView) {
     open fun onViewRecycled() {}
 
@@ -373,7 +373,7 @@ abstract class BaseViewHolder(
         imageAttachment: android.widget.ImageView,
         videoThumbnail: android.widget.ImageView,
         videoPlayer: androidx.media3.ui.PlayerView,
-        playButton: android.view.View,
+        playButton: View,
         audioPlayer: androidx.media3.ui.PlayerView,
         isPlaying: Boolean,
         exoPlayer: ExoPlayer?,
@@ -451,11 +451,11 @@ class FeedUserViewHolder(
     fun bind(user: UserResponse, isSelected: Boolean) {
         binding.login.text = user.login
         binding.name.text = user.name
-        val placeholder = ru.netology.nework.util.AvatarGenerator.createAvatar(user.id, user.name)
+        val placeholder = AvatarGenerator.createAvatar(user.id, user.name)
         binding.avatar.load(user.avatar) {
             placeholder(placeholder)
             error(placeholder)
-            transformations(coil.transform.CircleCropTransformation())
+            transformations(CircleCropTransformation())
         }
         binding.root.setBackgroundColor(
             if (isSelected) itemView.context.getColor(R.color.selected_user_background) else android.graphics.Color.TRANSPARENT
@@ -509,6 +509,6 @@ class FeedDiffCallback : DiffUtil.ItemCallback<DisplayableItem>() {
             payload["participants"] = newEvent?.participantsIds?.size as Any
         }
 
-        return if (payload.isEmpty()) null else payload
+        return payload.ifEmpty { null }
     }
 }

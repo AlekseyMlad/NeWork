@@ -120,7 +120,6 @@ class MainActivity : AppCompatActivity() {
                 else -> ""
             }
 
-            // Hide profile fab by default on every navigation
             profileFab.isVisible = false
 
             val isPrimaryScreen = destination.id in setOf(
@@ -148,7 +147,7 @@ class MainActivity : AppCompatActivity() {
                 }
             }
 
-            val isTopLevelDestination = destination.id in setOf( // Used for ActionBar home button
+            val isTopLevelDestination = destination.id in setOf(
                 R.id.postsFragment,
                 R.id.eventsFragment,
                 R.id.usersFragment

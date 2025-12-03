@@ -72,7 +72,6 @@ class NewEventFragment : BaseNewFragment<FragmentNewEventBinding>() {
                 datePickerDialog.show()
             }
             else -> {
-                // No-op
             }
         }
     }
@@ -139,6 +138,14 @@ class NewEventFragment : BaseNewFragment<FragmentNewEventBinding>() {
             sharedViewModel.postActionEvent(ActionEvent.ADD_LOCATION)
         }
 
+        binding.buttonAddOptions.setOnClickListener {
+            if (binding.motionLayout.currentState == R.id.start) {
+                binding.motionLayout.transitionToEnd()
+            } else {
+                binding.motionLayout.transitionToStart()
+            }
+        }
+
         binding.clearButton.setOnClickListener {
             viewModel.clearMedia()
         }
@@ -152,19 +159,17 @@ class NewEventFragment : BaseNewFragment<FragmentNewEventBinding>() {
         }
 
         viewModel.edited.observe(viewLifecycleOwner) { event ->
-            // Update UI inside MotionLayout
             if (event.type == EventType.ONLINE) {
                 binding.typeGroup.check(R.id.online_button)
             } else {
                 binding.typeGroup.check(R.id.offline_button)
             }
-            if (!event.datetime.isNullOrBlank()) {
+            if (event.datetime.isNotBlank()) {
                 binding.datetimeEditText.setText(event.datetime)
             } else {
                 binding.datetimeEditText.setText("")
             }
 
-            // Update map
             binding.map.isVisible = event.coords != null
             if (event.coords != null) {
                 binding.map.mapWindow.map.mapObjects.clear()
@@ -203,8 +208,6 @@ class NewEventFragment : BaseNewFragment<FragmentNewEventBinding>() {
         viewModel.eventCreationFailed.observe(viewLifecycleOwner) {
             Snackbar.make(binding.root, "Failed to create event", Snackbar.LENGTH_SHORT).show()
         }
-
-
 
         setFragmentResultListener("users_picker_result") { _, bundle ->
             val userIds = bundle.getLongArray("userIds")

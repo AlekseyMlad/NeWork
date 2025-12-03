@@ -2,7 +2,6 @@ package ru.netology.nework.viewmodel
 
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
-import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -22,7 +21,6 @@ private val empty = Job(
 @HiltViewModel
 class NewJobViewModel @Inject constructor(
     private val repository: JobRepository,
-    savedStateHandle: SavedStateHandle
 ) : ViewModel() {
 
     private val _job = MutableLiveData(empty)
@@ -34,7 +32,6 @@ class NewJobViewModel @Inject constructor(
     private val _jobCreationFailed = MutableLiveData<AppError>()
     val jobCreationFailed: LiveData<AppError> = _jobCreationFailed
 
-    // New function to create and save a job
     fun createAndSaveJob(
         company: String,
         position: String,
@@ -44,9 +41,8 @@ class NewJobViewModel @Inject constructor(
     ) {
         viewModelScope.launch {
             try {
-                // Construct the Job object with all provided details
                 val jobToSave = Job(
-                    id = edited.value?.id ?: 0, // Use existing ID if editing, otherwise 0
+                    id = edited.value?.id ?: 0,
                     name = company,
                     position = position,
                     start = startDate,
@@ -59,13 +55,6 @@ class NewJobViewModel @Inject constructor(
                 _jobCreationFailed.value = AppError.from(e)
             }
         }
-    }
-
-
-
-
-    fun changeJob(name: String, position: String, link: String?) {
-        _job.value = edited.value?.copy(name = name, position = position, link = link)
     }
 
     fun setStartDate(year: Int, month: Int, dayOfMonth: Int) {

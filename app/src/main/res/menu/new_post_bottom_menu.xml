@@ -4,21 +4,21 @@
     <item
         android:id="@+id/action_photo"
         android:icon="@drawable/ic_photo"
-        android:title="Photo"
+        android:title="@string/photo"
         app:showAsAction="ifRoom" />
     <item
         android:id="@+id/action_attach"
         android:icon="@drawable/ic_attach"
-        android:title="Attach"
+        android:title="@string/attach"
         app:showAsAction="ifRoom" />
     <item
         android:id="@+id/action_people"
         android:icon="@drawable/ic_people"
-        android:title="People"
+        android:title="@string/people"
         app:showAsAction="ifRoom" />
     <item
         android:id="@+id/action_location"
         android:icon="@drawable/ic_location"
-        android:title="Location"
+        android:title="@string/location"
         app:showAsAction="ifRoom" />
 </menu>

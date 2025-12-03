@@ -34,7 +34,7 @@ class UserPickerAdapter(
                 login.text = user.login
                 name.text = user.name
                 avatar.loadAvatar(user.avatar)
-                checkbox.visibility = View.VISIBLE // Make checkbox visible
+                checkbox.visibility = View.VISIBLE
                 checkbox.isChecked = onUserInteractionListener.isUserSelected(user.id)
 
                 root.setOnClickListener {
